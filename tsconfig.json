@@ -2,11 +2,11 @@
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
   "compilerOptions": {
-    "baseUrl": ".",
+    "types": ["bun"],
     "strictNullChecks": true,
     "paths": {
-      "@components/*": ["src/components/*"],
-      "@layouts/*": ["src/layouts/*"],
+      "@components/*": ["./src/components/*"],
+      "@layouts/*": ["./src/layouts/*"],
       "@content/*": ["./src/content/*"],
       "@utils/*": ["./src/utils/*"],
       "@/*": ["./src/*"]

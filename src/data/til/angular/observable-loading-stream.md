@@ -13,7 +13,7 @@ tags:
 Since the Angular HttpClient doesn't provide a way to know if the request is loading or not, we can use an Observable to create a loading state stream.
 
 ```typescript
-import { catchError, map, Observable, of, startWith } from "rxjs";
+import { catchError, map, Observable, of, startWith } from 'rxjs';
 
 export interface Loading {
   state: 'loading';
@@ -31,12 +31,10 @@ export interface ErrorState {
 
 export type LoadingState<T = unknown> = Loading | Loaded<T> | ErrorState;
 
-
-
 export function toLoadingStateStream<T>(source$: Observable<T>): Observable<LoadingState<T>> {
   return source$.pipe(
-    map(data => ({ state: 'loaded', data }) as Loaded<T>),
-    catchError(error => of({ state: 'error', error } as ErrorState)),
+    map((data) => ({ state: 'loaded', data }) as Loaded<T>),
+    catchError((error) => of({ state: 'error', error } as ErrorState)),
     startWith({ state: 'loading' } as Loading)
   );
 }
@@ -55,12 +53,8 @@ export class UserService {
 
   loadUsers() {
     if (!this.users$) {
-      this.users$ = toLoadingStateStream<User[]>(
-        this.http.get<User[]>('/users')
-      );
+      this.users$ = toLoadingStateStream<User[]>(this.http.get<User[]>('/users'));
     }
   }
 }
-
 ```
-

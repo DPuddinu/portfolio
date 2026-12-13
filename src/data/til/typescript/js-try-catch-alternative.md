@@ -15,17 +15,17 @@ This document explains how to avoid try/catch in Typescript using a wrapper func
 
 ```typescript
 function catchError<T>(promise: Promise<T>): Promise<[undefined, T] | [Error]> {
-return promise
-  .then(data => {
-    return [undefined, data] as [undefined, T]
-  })
-  .catch(error => {
-    return [error]
-  })
+  return promise
+    .then((data) => {
+      return [undefined, data] as [undefined, T];
+    })
+    .catch((error) => {
+      return [error];
+    });
 }
 
 // Usage Example
-const [error, users] = await catchError(getUsers())
+const [error, users] = await catchError(getUsers());
 ```
 
-> **_NOTE:_**   this [ECMAScript Proposal](https://github.com/arthurfiorette/proposal-safe-assignment-operator) will hopefully replace this wrapper function with a more elegant syntax.
+> **_NOTE:_** this [ECMAScript Proposal](https://github.com/arthurfiorette/proposal-safe-assignment-operator) will hopefully replace this wrapper function with a more elegant syntax.

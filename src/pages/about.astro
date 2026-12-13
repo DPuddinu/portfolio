@@ -1,159 +1,284 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import Skills from '@components/icons/Skills.astro';
-import { calculateAge, calculateExperienceYears } from '@utils/getAgeAndExperience';
+import { calculateExperienceYears } from '@utils/getAgeAndExperience';
 
 const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
-const age = calculateAge(new Date('1992-02-01'));
+
+const stack = [
+  {
+    label: 'Frameworks',
+    items: ['Angular', 'React', 'Next.js']
+  },
+  {
+    label: 'Language',
+    items: ['TypeScript', 'JavaScript', 'HTML & CSS']
+  },
+  {
+    label: 'Delivery',
+    items: ['Accessibility', 'Core Web Vitals', 'Testing / TDD']
+  },
+  {
+    label: 'AI engineering',
+    items: ['Agent harnesses', 'MCP', 'Context engineering', 'AI-assisted development']
+  }
+] as const;
+
+const roles = [
+  {
+    company: 'BizAway',
+    href: 'https://bizaway.com',
+    title: 'Frontend Developer',
+    dates: '2025 — Now',
+    current: true
+  },
+  {
+    company: 'Abinsula',
+    href: 'https://abinsula.com',
+    title: 'Frontend Developer',
+    dates: '2022 — 2025',
+    current: false
+  },
+  {
+    company: 'Energy Team',
+    href: 'https://www.energyteam.it/',
+    title: 'Fullstack Developer',
+    dates: '2019 — 2022',
+    current: false
+  }
+] as const;
+
+const engagements = [
+  { name: 'Alkemy', href: 'https://www.alkemy.com/' },
+  { name: 'RePower', href: 'https://www.repower.com/' },
+  { name: 'Abissi', href: 'https://www.abissi.eu/' },
+  { name: 'Degustiamo', href: 'https://www.degustiamo.com/' },
+  { name: 'Metweb', href: 'https://www.metweb.it/metpay.html' }
+] as const;
 ---
 
 <MainLayout
-  title='About | Dario Puddinu'
-  description={`Dario Puddinu is a Senior Frontend Developer with over ${experienceYears} years of experience in Angular, React and NextJS`}
-  type='profile'>
-  <div class='text-text font-afacad'>
-    <section class='grid md:grid-cols-[1fr_auto] ~gap-8/16'>
-      <article class='[&>p]:max-w-[60em]'>
-        <header class='~text-4xl/6xl font-bold' transition:name='h1'>So, who am I?</header>
-        <p class='~pt-4/8 ~text-xl/2xl'>
-          Hi! I'm Dario, a {age} year old frontend developer with {experienceYears} years of experience originally from Sardinia,
-          Italy.
+  title="About | Dario Puddinu"
+  description={`Frontend developer in Sassari with ${experienceYears} years of experience. Angular, React, Next.js, TypeScript, and how I work with coding agents.`}
+  type="profile">
+  <article class="about">
+    <header class="about-lead">
+      <h1 id="about" class="about-title" tabindex="-1">About</h1>
+      <p class="intro">
+        Hello, I'm Dario, a frontend developer with {experienceYears} years of experience based in Sassari. I build web
+        apps with Angular, React and Next.js, mostly in TypeScript.
+      </p>
+      <div class="row actions">
+        <a class="control primary" href="/cv.pdf" download>
+          Download CV{' '}
+          <svg class="icon" aria-hidden="true">
+            <use href="#download" />
+          </svg>
+        </a>
+        <nav class="links" aria-label="Contact">
+          <a href="https://github.com/dpuddinu" rel="noreferrer" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/dario-puddinu-2b1056160/" rel="noreferrer" target="_blank">LinkedIn</a>
+          <a href="mailto:dpuddinu.dev@gmail.com">Email</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="about-block" aria-labelledby="focus-heading">
+      <h2 id="focus-heading" class="heading">Focus</h2>
+      <div class="about-prose">
+        <p>
+          Most of my day still lives in production frontend, where I care a lot about code quality and treat
+          performance and accessibility as part of shipping rather than a later pass.
         </p>
-        <br />
-        <p class='~text-lg/xl'>
-          My programming journey began in 2013 when I enrolled in Electronic Engineering and Computer Science at the
-          University of Pavia.
+        <p>
+          For about a year my approach to work has shifted a lot, from a setup where someone else thought through the
+          tasks, assigned them to me and I executed, to a more hybrid one after I changed teams a few months ago: I
+          still receive tasks, but I also create them, adjust the design when it needs it and step into the backend when
+          that is what moves the product forward.
         </p>
-        <p class='pt-2 ~text-lg/xl'>Starting with C and Assembly, I later expanded my expertise to JavaScript.</p>
-        <p class='pt-2 ~text-lg/xl'>
-          Throughout my academic journey, I mastered essential software development concepts that I apply daily in my
-          work, including SOLID Principles, Design Patterns, and Test-Driven Development.
+        <p>
+          Coding agents made that possible, because they are strong enough now that review is less of a bottleneck than
+          it used to be: with a harness you set the guardrails the model has to stay inside and the code that comes out
+          is better, which builds trust and, in turn, speed. I write about how I set that up in my{' '}
+          <a href="/til">TIL</a>, and what sits at the center of all this is the product: my job now is to think about
+          how it can actually get better for the customer.
         </p>
-        <p class='pt-2 ~text-lg/xl'>
-          My professional path has led me to work as a consultant for several notable companies, including:
-          <ul class='mt-4 space-y-2 [&>li]:list-none [&>li]:pl-0'>
-            <li>
-              <a
-                href='https://bizaway.com'
-                target='_blank'
-                rel='noreferrer'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                Bizaway
-              </a>
-            </li>
-            <li>
-              <a
-                href='https://www.alkemy.com/'
-                target='_blank'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                Alkemy
-              </a>
-            </li>
-            <li>
-              <a
-                href='https://www.repower.com/'
-                target='_blank'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                RePower
-              </a>
-            </li>
-            <li>
-              <a
-                href='https://www.abissi.eu/'
-                target='_blank'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                Abissi
-              </a>
-            </li>
-            <li>
-              <a
-                href='https://www.abinsula.com/'
-                target='_blank'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                Abinsula
-              </a>
-            </li>
-            <li>
-              <a
-                href='https://www.degustiamo.com/'
-                target='_blank'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                Degustiamo
-              </a>
-            </li>
-            <li>
-              <a
-                href='https://www.energyteam.it/'
-                target='_blank'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                EnergyTeam
-              </a>
-            </li>
-            <li>
-              <a
-                href='https://www.metweb.it/metpay.html'
-                target='_blank'
-                class='inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors group'>
-                <span class='w-1.5 h-1.5 rounded-full bg-primary group-hover:scale-125 transition-transform'></span>
-                Metweb
-              </a>
-            </li>
-          </ul>
-          <span class='mt-4 block'>And more...</span>
-        </p>
-      </article>
-      <article>
-        <header class='~text-2xl/4xl font-mono font-semibold tracking-wide flex gap-4 items-end'>
-          <Skills /> Skills
-        </header>
-        <ul class='space-y-2 pt-4 text-text text-lg [&>li]:grid [&>li]:grid-cols-2 [&>li]:gap-8'>
-          <li>
-            <span>Angular</span>
-            <span class='text-primary'>★★★★★</span>
-          </li>
-          <li>
-            <span>React</span>
-            <span class='text-primary'>★★★★★</span>
-          </li>
-          <li>
-            <span>Next.js</span>
-            <span class='text-primary'>★★★★☆</span>
-          </li>
-          <li>
-            <span>JavaScript</span>
-            <span class='text-primary'>★★★★★</span>
-          </li>
-          <li>
-            <span>TypeScript</span>
-            <span class='text-primary'>★★★★☆</span>
-          </li>
-          <li>
-            <span>HTML & CSS</span>
-            <span class='text-primary'>★★★★★</span>
-          </li>
-        </ul>
-      </article>
+      </div>
     </section>
-    <article class='[&>p]:~pt-4/8 [&>p]:max-w-[60em]'>
-      <header class='~text-4xl/6xl font-bold pt-4'>What Values I bring to the table?</header>
-      <p class='~text-xl/2xl'>Scalability, performance and accessibility are my top priorities.</p>
-      <p class='~text-lg/xl'>
-        A profound passion for my job and a strong belief in the power of collaboration led me to become a better
-        developer, clear communication and a strong attention to detail are my strengths.
+
+    <section class="about-block" aria-labelledby="stack-heading">
+      <div class="section-title">
+        <h2 id="stack-heading" class="heading">Stack</h2>
+        <span class="label">What I use</span>
+      </div>
+      <ul class="about-stack" role="list">
+        {
+          stack.map(({ label, items }) => (
+            <li class="about-stack-row">
+              <span class="label">{label}</span>
+              <ul class="tags" role="list">
+                {items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="about-block" aria-labelledby="work-heading">
+      <div class="section-title">
+        <h2 id="work-heading" class="heading">Work</h2>
+        <span class="label">2019 — Now</span>
+      </div>
+      {
+        roles.map(({ company, href, title, dates, current }) => (
+          <div class="entry job">
+            <div>
+              <a href={href} rel="noreferrer" target="_blank">
+                {company}
+              </a>
+              <p>{title}</p>
+            </div>
+            <span class:list={['label', { signal: current }]}>{dates}</span>
+          </div>
+        ))
+      }
+      <p class="about-clients">
+        Along the way I also worked with{' '}
+        {
+          engagements.map(({ name, href }, i) => (
+            <>
+              {i > 0 && (i === engagements.length - 1 ? ' and ' : ', ')}
+              <a href={href} rel="noreferrer" target="_blank">
+                {name}
+              </a>
+            </>
+          ))
+        }
+        .
       </p>
-      <p class='~text-lg/xl'>
-        During my spare time i like to read, play with my cat Pepe and learn new things.
-        <br />
-        I'm also a photographer and i love to take pictures of the nature and the city i live in, but lately i've been more
-        focused on portraits.
-      </p>
-    </article>
-  </div>
+    </section>
+
+    <section class="about-block" aria-labelledby="practice-heading">
+      <h2 id="practice-heading" class="heading">How I work</h2>
+      <div class="about-prose">
+        <p>
+          I studied Electronic Engineering and Computer Science at the University of Pavia. I started with C and
+          Assembly, then moved to JavaScript. SOLID, design patterns and test-driven development still show up in how I
+          write code.
+        </p>
+        <p>
+          I like clear communication and careful reviews, including when the diff came from an agent. If I ship it, I
+          own it.
+        </p>
+        <p class="about-aside">
+          Outside work I read, take photos (portraits lately), and hang out with my cat Pepe.
+        </p>
+      </div>
+    </section>
+
+    <div class="row actions about-close">
+      <a class="control primary" href="mailto:dpuddinu.dev@gmail.com">
+        Email me
+      </a>
+      <a class="control read" href="/cv.pdf" download>
+        Download CV{' '}
+        <svg class="icon" aria-hidden="true">
+          <use href="#download" />
+        </svg>
+      </a>
+    </div>
+  </article>
 </MainLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    max-width: 48rem;
+  }
+  .about-lead {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .about-title {
+    font: 700 clamp(2.75rem, 1.5rem + 4vw, 4.5rem) / 1.05 var(--sans);
+    letter-spacing: -0.06em;
+    margin: 0;
+    view-transition-name: h1;
+  }
+  .about .intro {
+    max-width: 52ch;
+    margin: 0;
+  }
+  .about-block {
+    display: grid;
+    gap: 1rem;
+  }
+  .about-block .section-title {
+    min-height: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .about-prose {
+    display: grid;
+    gap: 1rem;
+    color: var(--copy);
+    font-size: clamp(1.0625rem, 0.93rem + 0.28vw, 1.125rem);
+    line-height: 1.6;
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+  .about-prose p {
+    margin: 0;
+  }
+  .about-prose a {
+    color: var(--signal);
+  }
+  .about-prose a:hover {
+    color: var(--ink);
+  }
+  .about-stack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .about-stack-row {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .about-stack .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .about-stack .tag {
+    list-style: none;
+  }
+  .about-clients {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+  .about-clients a {
+    color: var(--copy);
+  }
+  .about-clients a:hover {
+    color: var(--signal);
+  }
+  .about-aside {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .about-close {
+    justify-content: flex-start;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

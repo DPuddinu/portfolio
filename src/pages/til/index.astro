@@ -35,45 +35,45 @@ const sortedYears = Object.entries(entriesByYear).sort(([yearA], [yearB]) => Num
 ---
 
 <MainLayout
-  title='Today I Learnt'
-  description='Today I Learnt is a collection of code snippets I use in my daily work. Written by Dario Puddinu'>
-  <div class='flex flex-col md:flex-row gap-8'>
-    <div class='flex-1'>
-      <h1 class='~text-4xl/6xl font-bold font-mono' transition:name='h1'>Today I Learnt</h1>
-      <p class='text-lg text-text py-4 text-balance'>
-        Inspired by Stefan Judis, these are the little facts I learnt in my daily life as a Frontend Engineer. <br />
-        Since I started writing this blog in 2025, most of the things I've learned are not included yet. <br />I will
+  title="Today I Learnt"
+  description="Today I Learnt is a collection of code snippets I use in my daily work. Written by Dario Puddinu">
+  <div class="flex flex-col md:flex-row gap-8">
+    <div class="flex-1">
+      <h1 class="text-fluid-4xl font-bold font-mono [view-transition-name:h1]">
+        Today I Learnt
+      </h1>
+      <p class="text-lg text-text py-4 text-balance">
+        Inspired by Stefan Judis, these are the little facts I learnt in my daily life as a Frontend Engineer.
+        <br />
+        Since I started writing this blog in 2025, most of the things I've learned are not included yet.
+        <br />I will
       </p>
-      <div class='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
-        {
-          Object.entries(sortedGroupedPosts).map(([subject, entries]) => (
-            <div class='~py-1/4'>
-              <h2 class='~text-xl/3xl font-semibold pb-4 text-primary'>{subject}</h2>
-              <ul>
-                {entries.map((entry) => (
-                  <li class='gap-2 sm:gap-4 motion-preset-fade transition-all border-l-2 border-l-transparent hover:border-l-primary hover:pl-2'>
-                    <a href={`/til/${entry.data.slug}`}>{entry.data.title}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {Object.entries(sortedGroupedPosts).map(([subject, entries]) => (
+          <div class="py-[clamp(0.25rem,0.25rem_+_3*_(100vw_-_40rem)/224,1rem)]">
+            <h2 class="text-fluid-xl-3xl font-semibold pb-4 text-primary">{subject}</h2>
+            <ul>
+              {entries.map((entry) => (
+                <li class="gap-2 sm:gap-4 motion-preset-fade transition-all border-l-2 border-l-transparent hover:border-l-primary hover:pl-2">
+                  <a href={`/til/${entry.data.slug}`}>{entry.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
 
-    <div class='w-full md:w-48 shrink-0'>
-      <h2 class='text-xl font-semibold mb-4'>Timeline</h2>
-      <div class='space-y-4'>
-        {
-          sortedYears.map(([year, count]) => (
-            <div class='flex items-center gap-2'>
-              <div class='text-muted'>{year}</div>
-              <div class='h-[2px] flex-1 bg-muted/20' />
-              <div class='text-muted font-mono'>{count}</div>
-            </div>
-          ))
-        }
+    <div class="w-full md:w-48 shrink-0">
+      <h2 class="text-xl font-semibold mb-4">Timeline</h2>
+      <div class="space-y-4">
+        {sortedYears.map(([year, count]) => (
+          <div class="flex items-center gap-2">
+            <div class="text-muted">{year}</div>
+            <div class="h-[2px] flex-1 bg-muted/20" />
+            <div class="text-muted font-mono">{count}</div>
+          </div>
+        ))}
       </div>
     </div>
   </div>

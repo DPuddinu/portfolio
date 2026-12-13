@@ -1,0 +1,183 @@
+@import 'tailwindcss' source('../');
+@config '../../tailwind.config.mjs';
+
+@theme {
+  --font-article:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --text-fluid-xs: clamp(0.75rem, 0.661rem + 0.223vw, 0.875rem);
+  --text-fluid-base: clamp(1rem, 0.911rem + 0.223vw, 1.125rem);
+  --text-fluid-base--line-height: clamp(1.5rem, 1.32rem + 0.45vw, 1.75rem);
+  --text-fluid-lg: clamp(1.125rem, 1.036rem + 0.223vw, 1.25rem);
+  --text-fluid-xl: clamp(1.25rem, 1.071rem + 0.446vw, 1.5rem);
+  --text-fluid-xl-3xl: clamp(1.25rem, 0.804rem + 1.116vw, 1.875rem);
+  --text-fluid-2xl: clamp(1.5rem, 1.232rem + 0.67vw, 1.875rem);
+  --text-fluid-2xl--line-height: clamp(2rem, 1.82rem + 0.45vw, 2.25rem);
+  --text-fluid-2xl-4xl: clamp(1.5rem, 0.964rem + 1.34vw, 2.25rem);
+  --text-fluid-3xl: clamp(1.875rem, 1.607rem + 0.67vw, 2.25rem);
+  --text-fluid-3xl--line-height: clamp(2.25rem, 2.07rem + 0.45vw, 2.5rem);
+  --text-fluid-4xl: clamp(2.25rem, 1.18rem + 2.68vw, 3.75rem);
+  --text-fluid-4xl--line-height: clamp(2.5rem, 1.61rem + 2.23vw, 3.75rem);
+  --text-fluid-lg-2xl: clamp(1.125rem, 0.857rem + 0.67vw, 1.5rem);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.15;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .data-table-wrap {
+    container-type: inline-size;
+    overflow: auto;
+    max-inline-size: 100%;
+    border: 1px solid rgb(var(--color-muted) / 0.2);
+    border-radius: 0.75rem;
+    background: rgb(var(--color-surface));
+  }
+
+  .data-table {
+    --label-2: 'Examples';
+    --label-3: 'What I reach for';
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-fluid-base);
+    line-height: var(--text-fluid-base--line-height);
+  }
+
+  .data-table caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .data-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.75rem 1rem;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .data-table thead th {
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-muted));
+    font-size: var(--text-fluid-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-block-end: 1px solid rgb(var(--color-muted) / 0.2);
+  }
+
+  .data-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 0;
+    background: rgb(var(--color-surface));
+    color: rgb(var(--color-primary));
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .data-table tbody td {
+    color: rgb(var(--color-text));
+    border-block-start: 1px solid rgb(var(--color-muted) / 0.15);
+  }
+
+  .data-table tbody tr:first-child td,
+  .data-table tbody tr:first-child th {
+    border-block-start: 0;
+  }
+
+  .data-table tbody th {
+    border-block-start: 1px solid rgb(var(--color-muted) / 0.15);
+  }
+
+  @container (width < 40rem) {
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table th,
+    .data-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .data-table thead {
+      display: none;
+    }
+
+    .data-table tbody tr {
+      padding: 0.85rem 1rem 1rem;
+      border-block-end: 1px solid rgb(var(--color-muted) / 0.2);
+    }
+
+    .data-table tbody tr:last-child {
+      border-block-end: 0;
+    }
+
+    .data-table tbody th,
+    .data-table tbody td {
+      position: static;
+      border: 0;
+      padding: 0.2rem 0;
+      white-space: normal;
+    }
+
+    .data-table tbody th {
+      margin-block-end: 0.35rem;
+      font-size: var(--text-fluid-lg);
+    }
+
+    .data-table tbody td {
+      display: grid;
+      grid-template-columns: 6.75rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+      align-items: start;
+      padding-block: 0.35rem;
+    }
+
+    .data-table tbody td:nth-child(2)::before,
+    .data-table tbody td:nth-child(3)::before {
+      grid-column: 1;
+      color: rgb(var(--color-muted));
+      font-size: var(--text-fluid-xs);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .data-table tbody td:nth-child(2)::before {
+      content: var(--label-2);
+    }
+
+    .data-table tbody td:nth-child(3)::before {
+      content: var(--label-3);
+    }
+
+    .data-table tbody td > .data-table-value {
+      grid-column: 2;
+      min-width: 0;
+    }
+  }
+}

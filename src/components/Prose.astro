@@ -6,37 +6,39 @@ const { class: className } = Astro.props;
 ---
 
 <div
-  class:list={[className]}
-  class={`space-y-4
-  prose-h1:~text-4xl/6xl
-  prose-h2:~text-3xl/4xl
-  prose-h3:~text-2xl/3xl
-  prose-h4:~text-xl/2xl
-  prose-h5:~text-lg/xl
-  prose-h6:~text-base/lg
-  prose-p:~text-base/lg
+  class:list={[
+    className,
+    `space-y-4
+  prose-h1:text-fluid-4xl
+  prose-h2:text-fluid-3xl
+  prose-h3:text-fluid-2xl
+  prose-h4:text-fluid-xl
+  prose-h5:text-fluid-lg
+  prose-h6:text-fluid-base
+  prose-p:text-fluid-base
   prose-p:max-w-[60em]
   prose-li:first-letter:capitalize
-  prose-li:list-disc 
-  prose-li:ml-5 
-  prose-hr:opacity-30 
-  prose-hr:border-[1px] 
+  prose-li:list-disc
+  prose-li:ml-5
+  prose-hr:opacity-30
+  prose-hr:border-[1px]
   prose-hr:rounded-full
-  prose-time:~text-lg/2xl 
+  prose-time:text-fluid-lg-2xl
   prose-b:font-bold
   prose-pre:rounded-lg
   prose-pre:p-4
   prose-a:text-primary
   prose-a:underline
   prose-a:underline-offset-4
-prose-code:bg-surface
-prose-code:text-text
+  prose-code:bg-surface
+  prose-code:text-text
   prose-code:rounded-lg
   prose-code:p-1
   prose-code:font-mono
   [&>pre>code]:!bg-transparent
-  font-afacad
+  font-article
   scroll-bar
-  `}>
+  `
+  ]}>
   <slot />
 </div>

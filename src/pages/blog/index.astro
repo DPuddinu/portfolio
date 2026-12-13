@@ -9,16 +9,18 @@ const years = Array.from(new Set(allBlogPosts.map((post) => post.data.publishDat
 ---
 
 <MainLayout
-  title='Blog | Dario Puddinu'
-  description='Articles about frontend development, React, Angular, and web technologies written by Dario Puddinu'
-  type='blog'>
-  <div class='pb-4 space-y-4'>
-    <h1 class='~text-4xl/6xl font-bold font-mono' transition:name='h1'>Blog</h1>
+  title="Blog | Dario Puddinu"
+  description="Articles about frontend development, React, Angular, and web technologies written by Dario Puddinu"
+  type="blog">
+  <div class="pb-4 space-y-4">
+    <h1 class="text-fluid-4xl font-bold font-mono [view-transition-name:h1]">
+      Blog
+    </h1>
     <BlogFilters years={years} />
   </div>
-  <div
-    class='grid grid-cols-1 gap-4'
-    class:list={[{ 'md:grid-cols-2': years.length >= 2 }, { 'lg:grid-cols-3': years.length >= 3 }]}>
-    {sortedBlogPosts.map((entry) => <BlogCard entry={entry} />)}
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {sortedBlogPosts.map((entry) => (
+      <BlogCard entry={entry} />
+    ))}
   </div>
 </MainLayout>

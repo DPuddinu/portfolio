@@ -8,14 +8,12 @@ const { hidden = false, size = 'md' } = Astro.props;
 const isHomePage = pathname === '/';
 ---
 
-{
-  !hidden && (
-    <div
-      class:list={[size === 'md' ? ['h-14 w-14 min-h-14 min-w-14'] : '', size === 'sm' ? ['h-8 w-8 min-h-8 min-w-8'] : '']}
-      class='h-14 w-14 rounded-full shadow shadow-muted/20 text-center place-content-center ~text-xs/sm hover:shadow-primary/50 hover:text-primary transition-all duration-300'>
-      <a transition:name='user-icon' href={isHomePage ? '#' : '/'} class='text-text font-bold'>
-        D
-      </a>
-    </div>
-  )
-}
+{!hidden && (
+  <div
+    class:list={[size === 'md' ? ['size-14 min-h-14 min-w-14'] : '', size === 'sm' ? ['h-8 w-8 min-h-8 min-w-8'] : '']}
+    class="h-14 w-14 rounded-full shadow shadow-muted/20 text-center place-content-center text-fluid-xs hover:shadow-primary/50 hover:text-primary transition-all duration-300">
+    <a href={isHomePage ? '#' : '/'} class="text-text font-bold [view-transition-name:user-icon]">
+      D
+    </a>
+  </div>
+)}

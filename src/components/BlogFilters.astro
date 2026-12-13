@@ -4,19 +4,81 @@ type Props = {
 };
 const { years } = Astro.props;
 ---
-<div class='relative'>
+
+<div>
   <button
-    class='group px-2 py-1 rounded-md border border-muted/30 bg-surface text-text relative inline-block'>
-    <span>Select Year</span>
-    <div class='group-focus-within:block hidden absolute z-10 bg-surface border border-muted/30 rounded mt-2 w-full left-0 motion-preset-fade motion-duration-200'>
-      <a href='/blog' class='block py-2 text-text hover:bg-muted/10'>All</a>
-      {
-        years.map((year) => (
-          <a href={`/blog/year/${year}`} class='block py-2 text-text hover:bg-muted/10'>
-            {year}
-          </a>
-        ))
-      }
-    </div>
+    type="button"
+    popovertarget="year-filter"
+    class="year-filter-trigger px-2 py-1 rounded-md border border-muted/30 bg-surface text-text">
+    Select Year
   </button>
+  <div
+    id="year-filter"
+    popover="auto"
+    class="year-filter-panel m-0 min-w-[8rem] bg-surface border border-muted/30 rounded p-0 shadow-sm">
+    <a href="/blog" class="block px-3 py-2 text-text hover:bg-muted/10">
+      All
+    </a>
+    {years.map((year) => (
+      <a href={`/blog/year/${year}`} class="block px-3 py-2 text-text hover:bg-muted/10">
+        {year}
+      </a>
+    ))}
+  </div>
 </div>
+
+<style>
+  .year-filter-trigger {
+    anchor-name: --year-filter;
+  }
+
+  .year-filter-panel {
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .year-filter-panel {
+      transform: translateY(-0.25rem);
+      transition-property: opacity, transform, display, overlay;
+    }
+  }
+
+  .year-filter-panel:popover-open {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .year-filter-panel:popover-open {
+      transform: translateY(0);
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-0.25rem);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .year-filter-panel {
+      transition-duration: 0.05s;
+    }
+  }
+
+  @supports (position-area: block-end) {
+    .year-filter-panel {
+      inset: auto;
+      margin: 0.5rem 0 0;
+      position-anchor: --year-filter;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+</style>

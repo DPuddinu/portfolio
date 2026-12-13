@@ -1,46 +1,38 @@
 ---
 import Tag from '@components/Tag.astro';
 import { formatDate } from '@/utils/formatDate';
-import type { RenderedContent } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 
 export interface Props {
-  entry: {
-    id: string;
-    body?: string;
-    collection: 'blog';
-    data: any;
-    rendered?: RenderedContent;
-    filePath?: string;
-  };
+  entry: CollectionEntry<'blog'>;
 }
 const { entry } = Astro.props;
 ---
 
-  <div
-    transition:name={`blog-${entry.id}`}
-    class='relative group hover:bg-surface max-w-xl h-fit grid-flow-row hover:border-primary gap-4 grid grid-rows-[auto,1fr,auto] shadow transition-all shadow-muted/20 hover:shadow-muted/40 rounded-lg border border-muted/30 ~p-4/8 ~pb-6/8'>
-  <span class='absolute inset-x-0 bottom-0 rounded-b-lg h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500'></span>
+<div
+  style={`view-transition-name: blog-${entry.id}`}
+  class="group grid content-start gap-4 rounded-[14px] border border-[var(--line)] bg-surface transition-colors hover:border-primary p-[clamp(1rem,1rem_+_4*_(100vw_-_40rem)/224,2rem)] pb-[clamp(1.5rem,1.5rem_+_2*_(100vw_-_40rem)/224,2rem)]">
   <div>
-    <h2 class='font-bold ~text-xl/3xl break-words'>
-      <a href={`/blog/${entry.data.slug}`} class='transition-colors hover:text-primary'>{entry.data.title}</a>
+    <h2 class="project break-words">
+      <a href={`/blog/${entry.data.slug}`} class="transition-colors hover:text-primary">
+        {entry.data.title}
+      </a>
     </h2>
   </div>
-  <div class='flex flex-col justify-center'>
-    <p class='~text-base/lg text-muted group-hover:text-text transition-colors break-words'>
+  <div class="flex flex-col justify-center">
+    <p class="text-fluid-base text-muted group-hover:text-text transition-colors break-words">
       {entry.data.description}
     </p>
   </div>
-  <dl class='flex gap-2 flex-col'>
-    <div class='flex gap-2 flex-wrap'>
-      {
-        entry.data.tags.map((tag: string) => (
-          <Tag>
-            <a href={`/blog/tag/${tag}`}>{tag}</a>
-          </Tag>
-        ))
-      }
+  <dl class="flex gap-2 flex-col">
+    <div class="flex gap-2 flex-wrap">
+      {entry.data.tags.map((tag: string) => (
+        <Tag>
+          <a href={`/blog/tag/${tag}`}>{tag}</a>
+        </Tag>
+      ))}
     </div>
-    <dd class='~text-xs/sm text-muted group-hover:text-text transition-colors'>
+    <dd class="text-fluid-xs text-muted group-hover:text-text transition-colors">
       {formatDate(entry.data.publishDate)}
     </dd>
   </dl>

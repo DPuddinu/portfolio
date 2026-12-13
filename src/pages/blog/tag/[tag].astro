@@ -27,16 +27,18 @@ const { posts } = Astro.props;
 <MainLayout
   title={`${Astro.params.tag} | Dario Puddinu`}
   description={`Articles about ${Astro.params.tag} written by Dario Puddinu`}
-  type='article'>
-  <main class='w-fit'>
-    <div class='pb-4 space-y-4'>
-      <BackButton href='/blog' label='← Back to blog' />
-      <h1 class='~text-4xl/6xl font-bold font-mono uppercase text-primary' transition:name='h1'>
+  type="article">
+  <main class="w-fit">
+    <div class="pb-4 space-y-4">
+      <BackButton href="/blog" label="← Back to blog" />
+      <h1 class="text-fluid-4xl font-bold font-mono uppercase text-primary [view-transition-name:h1]">
         {Astro.params.tag}
       </h1>
     </div>
-    <div class='grid sm:grid-cols-2 md:grid-cols-3 gap-4'>
-      {posts.map((entry) => <BlogCard entry={entry} />)}
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+      {posts.map((entry) => (
+        <BlogCard entry={entry} />
+      ))}
     </div>
   </main>
 </MainLayout>

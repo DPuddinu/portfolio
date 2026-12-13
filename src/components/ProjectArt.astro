@@ -1,0 +1,113 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V5" stroke="currentColor" stroke-width="2" />
+    </pattern>
+    <g id="ridge"></g>
+    <g id="land">
+      <path fill="var(--surface)" d="M0 0H360V180H0Z" />
+      <circle cx="244" cy="65" r="40" fill="currentColor" />
+      <use href="#ridge" />
+      <path d="M0 0H360V180H0Z" />
+    </g>
+    <clipPath id="left">
+      <path d="M0 0H180V180H0Z" />
+    </clipPath>
+    <clipPath id="right">
+      <path d="M180 0H360V180H180Z" />
+    </clipPath>
+    <symbol id="art0" viewBox="0 0 520 280">
+      <g stroke-dasharray="4 5" opacity=".6">
+        <path d="M260 14v252M46 140h428M70 247 446 32" />
+      </g>
+      <g transform="translate(67 74) skewY(-7)">
+        <path d="M-7 6 0 0v180l-7 6ZM-7 186l7-6h180l-7 6Z" fill="url(#hatch)" />
+        <use href="#land" clip-path="url(#left)" />
+        <path d="M180 0v180" />
+      </g>
+      <g transform="translate(93 52) skewY(-7)">
+        <path d="M173 6 180 0v180l-7 6Zm0 180 7-6h180l-7 6Z" fill="currentColor" />
+        <use href="#land" clip-path="url(#right)" />
+        <path d="M180 0v180" />
+      </g>
+      <path stroke-width="1.5" d="M240 39h-30l7-7m-7 7 7 7m65 186h30l-7-7m7 7-7 7" />
+    </symbol>
+    <symbol id="art1" viewBox="0 0 520 280">
+      <g transform="translate(260 137) rotate(-10)">
+        <rect x="-162" y="-95" width="304" height="170" fill="url(#hatch)" />
+        <rect x="-147" y="-82" width="304" height="170" fill="var(--surface)" />
+        <use href="#land" transform="translate(-131 -68) scale(.76 .63)" />
+        <path d="m-129 66 6 6 13-14m10 8h52" stroke-width="3" />
+        <g fill="currentColor">
+          <circle cx="60" cy="66" r="5" />
+          <circle cx="78" cy="66" r="5" />
+          <circle cx="96" cy="66" r="5" />
+          <circle cx="114" cy="66" r="5" />
+          <circle cx="132" cy="66" r="5" fill="none" />
+        </g>
+      </g>
+    </symbol>
+    <symbol id="art2" viewBox="0 0 520 280">
+      <g transform="translate(260 140)">
+        <path d="M-143-47V40L0 117 143 40V-47" stroke-dasharray="4 5" />
+        <path d="M0-38 143 40 0 117-143 40Z" fill="url(#hatch)" />
+        <path d="M0-80 143 0 0 78-143 0Z" fill="var(--surface)" />
+        <use href="#land" transform="matrix(.4 .22 -.8 .44 0 -124)" />
+        <path d="M-143-47v87M143-47v87M0 34v83" stroke-dasharray="4 4" />
+        <g fill="currentColor">
+          <circle cx="-143" r="5" />
+          <circle cx="143" r="5" />
+          <circle cy="78" r="5" />
+        </g>
+      </g>
+    </symbol>
+    <symbol id="art3" viewBox="0 0 520 280">
+      <g transform="translate(260 140)">
+        <circle r="117" stroke-dasharray="1 5" stroke-width="7" />
+        <circle r="106" />
+        <circle r="97" fill="url(#hatch)" />
+        <g id="iris">
+          <path id="blade" d="M-97 0A97 97 0 0 1-48.5-84L24-42H-24Z" fill="var(--surface)" />
+          <use href="#blade" transform="rotate(60)" />
+          <use href="#blade" transform="rotate(120)" />
+          <use href="#blade" transform="rotate(180)" />
+          <use href="#blade" transform="rotate(240)" />
+          <use href="#blade" transform="rotate(300)" />
+        </g>
+        <circle r="39" fill="currentColor" />
+        <path d="M-180 0h55m250 0h55M0-137v12M0 125v12" />
+      </g>
+    </symbol>
+    <symbol id="art4" viewBox="0 0 520 280">
+      <circle cx="330" cy="95" r="61" fill="url(#hatch)" />
+      <use href="#ridge" transform="translate(80 70)" />
+      <g transform="translate(258 112)" fill="var(--canvas)">
+        <path d="M-88 0 0-68 88 0v89H-88Z" />
+        <path d="M-105 0 0-81 105 0l-8 10L0-65-97 10Z" fill="currentColor" />
+        <path d="M-28 89V32a28 28 0 0 1 56 0v57Z" fill="url(#hatch)" />
+        <circle cy="-26" r="10" />
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<script>
+  const terrain = [];
+  for (let row = 0; row < 29; row++) {
+    const t = row / 29;
+    let path = 'M0 180';
+    for (let x = 0; x <= 360; x += 2) {
+      const peak = (center: number, width: number) => Math.exp(-(((x - center) / width) ** 2));
+      const height =
+        70 * peak(100 + 85 * t, 49) +
+        46 * peak(320 - 65 * t, 52) +
+        9 * Math.cos(x / 13 + t * 7) +
+        4 * Math.sin(x / 6 + t * 11) +
+        2 * Math.cos(x / 3);
+      const y = 111 + 69 * t - height * (1 - t);
+      path += `L${x} ${y.toFixed(1)}`;
+    }
+    terrain.push(`<path d="${path}V180Z" fill="var(--canvas)" stroke-width=".9"/>`);
+  }
+  const ridge = document.getElementById('ridge');
+  if (ridge) ridge.innerHTML = terrain.join('');
+</script>

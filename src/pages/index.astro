@@ -1,6 +1,6 @@
 ---
-import Download from '@components/icons/Download.astro';
-import Work from '@components/icons/Work.astro';
+import ProjectInspector from '@components/ProjectInspector.astro';
+import ProjectArt from '@components/ProjectArt.astro';
 import { getCollection } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
 import { formatDate } from '@/utils/formatDate';
@@ -9,118 +9,92 @@ import { calculateExperienceYears } from '@utils/getAgeAndExperience';
 const allBlogPosts = await getCollection('blog');
 const lastBlogPosts = allBlogPosts
   .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
-  .slice(0, 3);
-const viewMore = allBlogPosts.length > lastBlogPosts.length;
+  .slice(0, 5);
 const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
 ---
 
 <MainLayout
-  title='Dario Puddinu portfolio'
-  description={`This is the homepage of Dario Puddinu portfolio, Dario Puddinu is a frontend developer based in Sassari with over ${experienceYears} years of experience, you can find here the latest blog posts and the work experience`}>
-  <div class='grid md:grid-cols-[1fr,auto] ~gap-4/24'>
+  title="Dario Puddinu — Senior Frontend Developer"
+  description={`Frontend developer in Sassari with over ${experienceYears} years of experience. Explore my projects, writing and work history.`}>
+  <ProjectArt />
+  <section class="hero">
+    <div>
+      <h1 class="display tracking-tight!">
+        Dario
+        <br />
+        Puddinu<span></span>
+      </h1>
+      <p class="intro">
+        Hello, I'm Dario, a frontend developer with over {experienceYears} years of experience based in Sassari. I love
+        creating performant web apps using Angular, React, and Next.js.
+      </p>
+      <div class="row actions">
+        <a class="control primary" href="/cv.pdf" download>
+          Download CV{' '}
+          <svg class="icon">
+            <use href="#download" />
+          </svg>
+        </a>
+        <nav class="links" aria-label="Social">
+          <a href="https://github.com/dpuddinu">GitHub</a>
+          <a href="https://www.linkedin.com/in/dario-puddinu-2b1056160/">LinkedIn</a>
+          <a href="mailto:dpuddinu.dev@gmail.com">Email</a>
+        </nav>
+      </div>
+    </div>
+    <ProjectInspector />
+  </section>
+  <div class="archive">
     <section>
-      <article class='flex flex-col gap-4'>
-        <h1 class='~text-4xl/6xl font-bold font-mono' transition:name='h1'>Dario Puddinu</h1>
-        <h2 class='~text-2xl/4xl w-fit font-bold font-mono text-muted motion-preset-fade'>Senior Frontend Developer</h2>
-        <div class='text-lg flex flex-col gap-1 text-text py-4 text-balance'>
-          <p>
-            Hello, I'm Dario, a frontend developer with over {experienceYears} years of experience based in Sassari.
-          </p>
-          <p class='text-pretty'>I love creating performant web apps using Angular, React, and NextJs.</p>
-          <p></p>
-          <small class='italic leading-5 pt-2'>
-            (although this portfolio is built with Astro because is super cool and fast)
-          </small>
-        </div>
-
-        <div class='my-8'>
-          <ul class='space-y-4'>
-            {
-              lastBlogPosts.map((entry) => (
-                <li class='grid sm:grid-cols-[auto,1fr] gap-2 sm:gap-4'>
-                  <div class='place-content-center sm:h-10'>
-                    <time
-                      datetime={entry.data.publishDate.toISOString()}
-                      class='font-semibold border-l border-secondary pl-2 text-muted'>
-                      {formatDate(entry.data.publishDate)}
-                    </time>
-                  </div>
-                  <div>
-                    <a
-                      href={`/blog/${entry.data.slug}`}
-                      class='text-2xl place-content-center transition-colors hover:text-primary/80 text-primary font-semibold sm:min-h-10'>
-                      {entry.data.title}
-                    </a>
-                    <p class=''>{entry.data.description}</p>
-                  </div>
-                </li>
-              ))
-            }
-            {
-              viewMore && (
-                <li>
-                  <a href='/blog' class='italic text-muted hover:text-text transition-colors'>
-                    View more...
-                  </a>
-                </li>
-              )
-            }
-          </ul>
-        </div>
-      </article>
-    </section>
-    <section class='flex flex-col gap-8'>
-      <section class='sm:max-w-sm pt-4 space-y-8'>
-        <article>
-          <h3 class='~text-2xl/4xl font-mono font-semibold tracking-wide flex gap-4 items-end'><Work /> Work</h3>
-          <ul class='space-y-2 pt-4'>
-            <li class='grid grid-cols-2'>
-              <div>
-                <a href='https://bizaway.com' target='_blank' rel='noreferrer'>BizAway</a><p class='text-muted'>
-                  Frontend Developer
-                </p>
-              </div>
-              <small class='text-end font-mono'>2025 - current</small>
-            </li>
-            <li class='grid grid-cols-2'>
-              <div>
-                <a href='https://abinsula.com' target='_blank' rel='noreferrer'>Abinsula</a><p class='text-muted'>
-                  Frontend Developer
-                </p>
-              </div>
-              <small class='text-end font-mono'>2022 - 2025</small>
-            </li>
-            <li class='grid grid-cols-2'>
-              <div>
-                <a href='https://www.energyteam.it/' target='_blank' rel='noreferrer'>Energy Team</a><p
-                  class='text-muted'>
-                  Fullstack Developer
-                </p>
-              </div>
-              <small class='text-end font-mono'>2019 - 2022</small>
-            </li>
-          </ul>
-        </article>
-
-        <div class='pb-8'>
-          <div class='w-full group h-10 flex sm:max-w-xs text-sm active:scale-95 group transition-all'>
-            <a
-              href='/cv.pdf'
-              class='px-4 grow text-lg place-content-center group-hover:bg-surface bg-surface/50 rounded-l-lg'
-              aria-label='Download CV'
-              download>
-              Download CV
-            </a>
-            <a
-              href='/cv.pdf'
-              class='px-4 bg-surface/50 cursor-pointer rounded-r-lg place-content-center group-hover:bg-surface'
-              aria-label='Download CV'
-              download>
-              <Download />
+      <div class="section-title">
+        <h2 class="heading">Latest writing</h2>
+        <a class="control read" href="/blog">
+          All posts{' '}
+          <svg class="icon">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </div>
+      <div id="posts">
+        {lastBlogPosts.map(({ data }, i) => (
+          <div class="entry">
+            <span class="label number">{String(i + 1).padStart(2, '0')}</span>
+            <a href={'/blog/' + data.slug} title={formatDate(data.publishDate)}>
+              {data.title}
+              <svg class="icon" aria-hidden="true">
+                <use href="#arrow" />
+              </svg>
             </a>
           </div>
+        ))}
+      </div>
+    </section>
+    <section>
+      <div class="section-title">
+        <h2 class="heading">Work experience</h2>
+        <span class="label">2019 — Now</span>
+      </div>
+      <div class="entry job">
+        <div>
+          <a href="https://bizaway.com">BizAway</a>
+          <p>Frontend Developer</p>
         </div>
-      </section>
+        <span class="label signal">2025 — Now</span>
+      </div>
+      <div class="entry job">
+        <div>
+          <a href="https://abinsula.com">Abinsula</a>
+          <p>Frontend Developer</p>
+        </div>
+        <span class="label">2022 — 2025</span>
+      </div>
+      <div class="entry job">
+        <div>
+          <a href="https://www.energyteam.it/">Energy Team</a>
+          <p>Fullstack Developer</p>
+        </div>
+        <span class="label">2019 — 2022</span>
+      </div>
     </section>
   </div>
 </MainLayout>

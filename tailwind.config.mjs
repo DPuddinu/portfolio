@@ -1,19 +1,16 @@
-const defaultTheme = require('tailwindcss/defaultTheme');
-import fluid, { extract, screens, fontSize } from 'fluid-tailwind';
+import typography from '@tailwindcss/typography';
+import motion from 'tailwindcss-motion';
+import defaultTheme from 'tailwindcss/defaultTheme';
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: {
-    files: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-    extract
-  },
   darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        afacad: ['"AfacadFlux"', ...defaultTheme.fontFamily.sans],
-        sans: ['"GeistRegular"', ...defaultTheme.fontFamily.sans],
-        mono: ['"GeistMono"', ...defaultTheme.fontFamily.mono]
+        afacad: 'var(--font-afacad-flux)',
+        sans: 'var(--font-geist)',
+        mono: 'var(--font-geist-mono)'
       },
       colors: {
         primary: 'rgb(var(--color-primary) / <alpha-value>)',
@@ -24,8 +21,7 @@ export default {
         surface: 'rgb(var(--color-surface) / <alpha-value>)'
       }
     },
-    screens,
-    fontSize
+    screens: defaultTheme.screens
   },
-  plugins: [fluid, require('tailwindcss-motion'), require('@tailwindcss/typography')]
+  plugins: [motion, typography]
 };

@@ -28,5 +28,5 @@ const queryClient = new QueryClient({
   })
 });
 ```
-> **_NOTE:_**   Query key and Mutation key must be the same.
 
+> **_NOTE:_** Query key and Mutation key must be the same.

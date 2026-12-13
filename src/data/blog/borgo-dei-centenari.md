@@ -1,10 +1,10 @@
 ---
-title: "Borgo dei Centenari"
-slug: "borgo-dei-centenari-project"
+title: 'Borgo dei Centenari'
+slug: 'borgo-dei-centenari-project'
 description: How a weekend trip to Orgosolo turned into a custom booking platform
 publishDate: 2026-04-22
-tags: ["Astro", "Convex", "React", "Sardinia", "B&B", "life"]
-image: "/src/assets/logo.svg"
+tags: ['Astro', 'Convex', 'React', 'Sardinia', 'B&B', 'life']
+image: '/src/assets/logo.svg'
 ---
 
 # Borgo dei Centenari
@@ -20,13 +20,16 @@ Here is the result: [Borgo dei centenari](https://borgodeicentenari.com)
 The goal was to create a professional, fast, and easy-to-use system that could compete with the user experience of major booking sites while keeping costs and complexity low for the owner.
 
 ### 🛠️ The Backoffice
+
 I built a dedicated backoffice area where the owner has full control over her business in real-time. She can:
+
 - View all current and upcoming bookings.
 - Update room prices and details on the fly.
 - Close rooms for specific dates (e.g., for maintenance or personal use).
 - Manage multilingual content for her international guests.
 
 ### ⚡ Performance & Architecture
+
 To ensure the best possible experience for potential guests, speed was the top priority. I chose an architecture that balances performance with ease of management:
 
 - **Static-First Approach**: The customer-facing site is mostly static for lightning-fast load times.
@@ -41,5 +44,3 @@ To ensure the best possible experience for potential guests, speed was the top p
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Deployment**: [Vercel](https://vercel.com/) for hosting and build automation.
 - **Email**: [Resend](https://resend.com/) for booking confirmations.
-
-

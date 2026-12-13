@@ -1,0 +1,116 @@
+---
+import { getEntry } from 'astro:content';
+
+const stacks = {
+  'puddu-scroll': ['Rust', 'egui', 'eframe'],
+  'puddu-desk': ['Rust', 'GPUI'],
+  'puddu-pic': ['Next.js', 'React', 'Turso', 'R2'],
+  'dario-puddinu-photographer': ['Astro', 'React', 'Motion'],
+  'rifugio-domo-mea': ['Astro', 'Tailwind', 'TypeScript']
+};
+const projects = await Promise.all(
+  Object.entries(stacks).map(async ([id, stack]) => {
+    const entry = await getEntry('blog', id);
+    if (!entry) throw new Error(`Missing project article: ${id}`);
+    return { ...entry.data, stack };
+  })
+);
+const number = (value: number) => String(value).padStart(2, '0');
+---
+
+<project-inspector class="panel block" role="region" aria-label="Project inspector">
+  <div class="bar">
+    <h2 class="meta">
+      <svg class="icon signal" aria-hidden="true">
+        <use href="#scan" />
+      </svg>
+      Project inspector
+    </h2>
+    <div class="tools">
+      <span class="count">
+        <span data-current>01</span>/{number(projects.length)}
+      </span>
+      <button aria-label="Previous project">
+        <svg class="icon" aria-hidden="true">
+          <use href="#prev" />
+        </svg>
+      </button>
+      <button aria-label="Next project">
+        <svg class="icon" aria-hidden="true">
+          <use href="#next" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <figure class="stage" aria-hidden="true">
+    <svg class="diagram" viewBox="0 0 520 280">
+      <path opacity=".65" d="M17 24h14m-7-7v14m465-7h14m-7-7v14M17 256h14m-7-7v14m465-7h14m-7-7v14" />
+      {projects.map((_, i) => (
+        <use class="drawing" href={`#art${i}`} display={i ? 'none' : 'inline'} />
+      ))}
+    </svg>
+  </figure>
+  <div class="choices" role="group" aria-label="Select project">
+    {projects.map(({ title }, i) => (
+      <button class="pick" title={title} aria-label={`${number(i + 1)} ${title}`} aria-pressed={i === 0}>
+        {number(i + 1)}
+      </button>
+    ))}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {projects.map(({ title, description, slug, stack }, i) => (
+      <div class="details" hidden={i !== 0}>
+        <h3 class="project">{title}</h3>
+        <p class="description">{description}</p>
+        <div class="row">
+          <div class="tags">
+            {stack.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+          <a class="control read" href={`/blog/${slug}`} aria-label={`Read article: ${title}`}>
+            Read article{' '}
+            <svg class="icon" aria-hidden="true">
+              <use href="#next" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</project-inspector>
+
+<script>
+  class ProjectInspector extends HTMLElement {
+    connectedCallback() {
+      const picks = [...this.querySelectorAll<HTMLButtonElement>('.pick')];
+      const panels = this.querySelectorAll<HTMLElement>('.details');
+      const art = this.querySelectorAll('.drawing');
+      const count = this.querySelector('[data-current]')!;
+      const [prev, next] = this.querySelectorAll<HTMLButtonElement>('.tools button');
+      let current = 0;
+      function show(index: number) {
+        current = (index + picks.length) % picks.length;
+        count.textContent = picks[current].textContent;
+        picks.forEach((pick, i) => {
+          pick.setAttribute('aria-pressed', String(i === current));
+          panels[i].hidden = i !== current;
+          art[i].setAttribute('display', i === current ? 'inline' : 'none');
+        });
+      }
+      prev.onclick = () => show(current - 1);
+      next.onclick = () => show(current + 1);
+      picks.forEach((pick, i) => {
+        pick.onclick = () => show(i);
+        pick.onkeydown = (event) => {
+          const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: picks.length - 1 };
+          if (!Object.hasOwn(keys, event.key)) return;
+          event.preventDefault();
+          show(keys[event.key]);
+          picks[current].focus();
+        };
+      });
+    }
+  }
+  customElements.define('project-inspector', ProjectInspector);
+</script>

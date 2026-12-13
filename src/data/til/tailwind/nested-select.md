@@ -33,12 +33,13 @@ Sometimes, however, you don't need to extract components and partials, a simpler
   </div>
 </main>
 ```
+
 In this way, all the `<p>` tags inside the `<div>` will have the text-red-500 class applied.
 
-I found this to be particularly useful when working with ``@tailwindcss/typography`` Prose components.
+I found this to be particularly useful when working with `@tailwindcss/typography` Prose components.
 
+`Prose.astro`
 
-``Prose.astro``
 ```astro
 ---
 type Props = {
@@ -46,16 +47,16 @@ type Props = {
 };
 const { class: className } = Astro.props;
 ---
-<div
-  class:list={[className]}
-  class={`space-y-4 prose-h1:text-4xl`}>
+
+<div class:list={[className]} class={`space-y-4 prose-h1:text-4xl`}>
   <slot />
 </div>
 ```
 
-If we want to override the default styles of the ``h1`` tag, we can do it like this:
+If we want to override the default styles of the `h1` tag, we can do it like this:
+
 ```astro
-<Prose class='[&>h1]:text-blue-200/80'>
+<Prose class="[&>h1]:text-blue-200/80">
   <Content />
 </Prose>
 ```

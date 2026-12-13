@@ -18,6 +18,7 @@ const uniqueArray = Array.from(new Set(array));
 
 // uniqueArray is [1, 2, 3, 4, 5]
 ```
+
 <br/>
 <br/>
 

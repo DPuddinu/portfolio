@@ -13,18 +13,18 @@ tags:
 
 Here is a very cool implementation of an overflow scrollery by Kevin Powell that uses a lot of nice css properties such as:
 
- - grid-auto-flow
- - grid-auto-columns
- - scroll-snap-type
- - scroll-snap-align
- - animation-timeline
- - corner-shape
- - container queries
+- grid-auto-flow
+- grid-auto-columns
+- scroll-snap-type
+- scroll-snap-align
+- animation-timeline
+- corner-shape
+- container queries
 
 https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
 
 ```html
-<main>                                     
+<main>
   <section class="scroller">
     <div class="wrapper">
       <h2>Overflow scroller</h2>
@@ -37,8 +37,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop&auto=format"
-            alt="Wireless Headphones"
-          />
+            alt="Wireless Headphones" />
           <div class="badge best-seller">Best Seller</div>
         </div>
         <div class="content">
@@ -58,8 +57,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop&auto=format"
-            alt="Smart Watch"
-          />
+            alt="Smart Watch" />
           <div class="badge new">New</div>
         </div>
         <div class="content">
@@ -79,8 +77,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=200&fit=crop&auto=format"
-            alt="Bluetooth Speaker"
-          />
+            alt="Bluetooth Speaker" />
           <div class="badge sale">Sale</div>
         </div>
         <div class="content">
@@ -100,8 +97,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=200&fit=crop&auto=format"
-            alt="Phone Case"
-          />
+            alt="Phone Case" />
         </div>
         <div class="content">
           <h3 class="name">Phone Case</h3>
@@ -120,8 +116,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=300&h=200&fit=crop&auto=format"
-            alt="Laptop Stand"
-          />
+            alt="Laptop Stand" />
           <div class="badge best-seller">Best Seller</div>
         </div>
         <div class="content">
@@ -141,8 +136,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=200&fit=crop&auto=format"
-            alt="USB-C Hub"
-          />
+            alt="USB-C Hub" />
           <div class="badge new">New</div>
         </div>
         <div class="content">
@@ -162,8 +156,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1621177555452-bedbe4c28879?w=300&h=200&fit=crop&auto=format"
-            alt="Desk Lamp"
-          />
+            alt="Desk Lamp" />
           <div class="badge sale">Sale</div>
         </div>
         <div class="content">
@@ -183,8 +176,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
           <img
             class="image"
             src="https://images.unsplash.com/photo-1591290619618-904f6dd935e3?w=300&h=200&fit=crop&auto=format"
-            alt="Wireless Charger"
-          />
+            alt="Wireless Charger" />
         </div>
         <div class="content">
           <h3 class="name">Wireless Charger</h3>
@@ -212,8 +204,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop&auto=format"
-              alt="Wireless Headphones"
-            />
+              alt="Wireless Headphones" />
             <div class="badge best-seller">Best Seller</div>
           </div>
           <div class="content">
@@ -233,8 +224,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop&auto=format"
-              alt="Smart Watch"
-            />
+              alt="Smart Watch" />
             <div class="badge new">New</div>
           </div>
           <div class="content">
@@ -254,8 +244,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=200&fit=crop&auto=format"
-              alt="Bluetooth Speaker"
-            />
+              alt="Bluetooth Speaker" />
             <div class="badge sale">Sale</div>
           </div>
           <div class="content">
@@ -275,8 +264,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=200&fit=crop&auto=format"
-              alt="Phone Case"
-            />
+              alt="Phone Case" />
           </div>
           <div class="content">
             <h3 class="name">Phone Case</h3>
@@ -295,8 +283,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=300&h=200&fit=crop&auto=format"
-              alt="Laptop Stand"
-            />
+              alt="Laptop Stand" />
             <div class="badge best-seller">Best Seller</div>
           </div>
           <div class="content">
@@ -316,8 +303,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=200&fit=crop&auto=format"
-              alt="USB-C Hub"
-            />
+              alt="USB-C Hub" />
             <div class="badge new">New</div>
           </div>
           <div class="content">
@@ -337,8 +323,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1621177555452-bedbe4c28879?w=300&h=200&fit=crop&auto=format"
-              alt="Desk Lamp"
-            />
+              alt="Desk Lamp" />
             <div class="badge sale">Sale</div>
           </div>
           <div class="content">
@@ -358,8 +343,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
             <img
               class="image"
               src="https://images.unsplash.com/photo-1591290619618-904f6dd935e3?w=300&h=200&fit=crop&auto=format"
-              alt="Wireless Charger"
-            />
+              alt="Wireless Charger" />
           </div>
           <div class="content">
             <h3 class="name">Wireless Charger</h3>
@@ -380,10 +364,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
   <section class="adaptive">
     <div class="wrapper">
       <h2>Adaptive layouts</h2>
-      <p>
-        Container queries let us adapt layouts to the space available, rather
-        than the viewport.
-      </p>
+      <p>Container queries let us adapt layouts to the space available, rather than the viewport.</p>
 
       <div class="sidebar-content">
         <aside>
@@ -411,8 +392,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop&auto=format"
-                alt="Wireless Headphones"
-              />
+                alt="Wireless Headphones" />
               <div class="badge best-seller">Best Seller</div>
             </div>
             <div class="content">
@@ -432,8 +412,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop&auto=format"
-                alt="Smart Watch"
-              />
+                alt="Smart Watch" />
               <div class="badge new">New</div>
             </div>
             <div class="content">
@@ -453,8 +432,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=200&fit=crop&auto=format"
-                alt="Bluetooth Speaker"
-              />
+                alt="Bluetooth Speaker" />
               <div class="badge sale">Sale</div>
             </div>
             <div class="content">
@@ -474,8 +452,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=200&fit=crop&auto=format"
-                alt="Phone Case"
-              />
+                alt="Phone Case" />
             </div>
             <div class="content">
               <h3 class="name">Phone Case</h3>
@@ -494,8 +471,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=300&h=200&fit=crop&auto=format"
-                alt="Laptop Stand"
-              />
+                alt="Laptop Stand" />
               <div class="badge best-seller">Best Seller</div>
             </div>
             <div class="content">
@@ -515,8 +491,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=200&fit=crop&auto=format"
-                alt="USB-C Hub"
-              />
+                alt="USB-C Hub" />
               <div class="badge new">New</div>
             </div>
             <div class="content">
@@ -536,8 +511,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1621177555452-bedbe4c28879?w=300&h=200&fit=crop&auto=format"
-                alt="Desk Lamp"
-              />
+                alt="Desk Lamp" />
               <div class="badge sale">Sale</div>
             </div>
             <div class="content">
@@ -557,8 +531,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
               <img
                 class="image"
                 src="https://images.unsplash.com/photo-1591290619618-904f6dd935e3?w=300&h=200&fit=crop&auto=format"
-                alt="Wireless Charger"
-              />
+                alt="Wireless Charger" />
             </div>
             <div class="content">
               <h3 class="name">Wireless Charger</h3>
@@ -578,8 +551,9 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
   </section>
 </main>
 ```
+
 ```css
-  .overflow-scroller {
+.overflow-scroller {
   display: grid;
   gap: 1rem;
   grid-auto-flow: column;
@@ -614,10 +588,7 @@ https://codepen.io/editor/kevinpowell/pen/019dab2d-dfd3-7988-86c5-69986ea33e4c
 
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(var(--min-col-size), 100%), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--min-col-size), 100%), 1fr));
 }
 
 .sidebar-section {
