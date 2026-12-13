@@ -10,6 +10,7 @@ import vercel from '@astrojs/vercel';
 
 export default defineConfig({
   site: 'https://dpuddinu.vercel.app',
+  trailingSlash: 'always',
   fonts: [
     {
       name: 'Geist',

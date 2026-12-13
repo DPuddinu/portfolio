@@ -57,7 +57,7 @@ const shortDate = (date: Date) =>
     <section class="writing">
       <div class="section-title">
         <h2 class="heading">Latest writing</h2>
-        <a class="control read" href="/blog">
+        <a class="control read" href="/blog/">
           All posts{' '}
           <svg class="icon">
             <use href="#arrow" />
@@ -68,7 +68,7 @@ const shortDate = (date: Date) =>
         {lastBlogPosts.map(({ data }) => (
           <div class="entry">
             <span class="label date">{shortDate(data.publishDate)}</span>
-            <a href={'/blog/' + data.slug} title={data.title}>
+            <a href={'/blog/' + data.slug + '/'} title={data.title}>
               {data.title}
               <svg class="icon" aria-hidden="true">
                 <use href="#arrow" />

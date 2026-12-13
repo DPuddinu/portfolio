@@ -14,7 +14,7 @@ const { entry } = Astro.props;
   class="group grid content-start gap-4 rounded-[14px] border border-[var(--line)] bg-surface transition-colors hover:border-primary p-[clamp(1rem,1rem_+_4*_(100vw_-_40rem)/224,2rem)] pb-[clamp(1.5rem,1.5rem_+_2*_(100vw_-_40rem)/224,2rem)]">
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h2 class="project break-words">
-      <a href={`/blog/${entry.data.slug}`} class="transition-colors hover:text-primary">
+      <a href={`/blog/${entry.data.slug}/`} class="transition-colors hover:text-primary">
         {entry.data.title}
       </a>
     </h2>
@@ -50,7 +50,7 @@ const { entry } = Astro.props;
     <div class="flex gap-2 flex-wrap">
       {entry.data.tags.map((tag: string) => (
         <Tag>
-          <a href={`/blog/tag/${tag}`}>{tag}</a>
+          <a href={`/blog/tag/${tag}/`}>{tag}</a>
         </Tag>
       ))}
     </div>

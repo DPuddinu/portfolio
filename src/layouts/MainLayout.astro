@@ -30,17 +30,17 @@ const links: Link[] = [
     title: 'Home'
   },
   {
-    href: '/about',
+    href: '/about/',
     label: 'About',
     title: 'About me'
   },
   {
-    href: '/blog',
+    href: '/blog/',
     label: 'Blog',
     title: 'My blog'
   },
   {
-    href: '/til',
+    href: '/til/',
     label: 'TIL',
     title: 'Today I Learnt'
   }
@@ -48,6 +48,12 @@ const links: Link[] = [
 
 const isHome = Astro.url.pathname === '/';
 const isCurrent = (href: string) => isCurrentPage(Astro.url.pathname, href);
+const siteUrl = Astro.site?.origin ?? 'https://dpuddinu.vercel.app';
+const withTrailingSlash = (pathname: string) => {
+  if (!pathname || pathname === '/') return '/';
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+};
+const canonicalURL = new URL(withTrailingSlash(Astro.url.pathname), siteUrl).toString();
 ---
 
 <html lang="en" class="dark min-h-dvh scroll-bar">
@@ -60,11 +66,15 @@ const isCurrent = (href: string) => isCurrentPage(Astro.url.pathname, href);
     <SEO
       title={title}
       description={description}
+      canonical={canonicalURL}
       openGraph={{
         basic: {
           title,
           type,
           image
+        },
+        optional: {
+          description
         }
       }}
       twitter={{

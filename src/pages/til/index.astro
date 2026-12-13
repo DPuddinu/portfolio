@@ -55,7 +55,7 @@ const sortedYears = Object.entries(entriesByYear).sort(([yearA], [yearB]) => Num
             <ul>
               {entries.map((entry) => (
                 <li class="gap-2 sm:gap-4 motion-preset-fade transition-all border-l-2 border-l-transparent hover:border-l-primary hover:pl-2">
-                  <a href={`/til/${entry.data.slug}`}>{entry.data.title}</a>
+                  <a href={`/til/${entry.data.slug}/`}>{entry.data.title}</a>
                 </li>
               ))}
             </ul>
