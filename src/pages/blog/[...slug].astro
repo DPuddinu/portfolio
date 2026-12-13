@@ -22,8 +22,30 @@ const { Content } = await render(post);
     <Prose class="[&>h1]:text-primary">
       <Content />
     </Prose>
-    <p class="text-fluid-base font-semibold p-1 px-2 rounded bg-surface border border-muted/20 w-fit text-text">
-      {formatDate(post.data.publishDate)}
-    </p>
+    <div class="flex flex-wrap items-center gap-3">
+      <p class="text-fluid-base font-semibold p-1 px-2 rounded bg-surface border border-muted/20 w-fit text-text">
+        {formatDate(post.data.publishDate)}
+      </p>
+      {post.data.url && (
+        <a
+          href={post.data.url}
+          rel="noreferrer"
+          target="_blank"
+          class="text-fluid-base font-semibold text-primary transition-colors hover:text-text"
+          aria-label={`Visit site: ${post.data.title}`}>
+          Visit site
+        </a>
+      )}
+      {post.data.github && (
+        <a
+          href={post.data.github}
+          rel="noreferrer"
+          target="_blank"
+          class="text-fluid-base font-semibold text-primary transition-colors hover:text-text"
+          aria-label={`GitHub repository: ${post.data.title}`}>
+          GitHub
+        </a>
+      )}
+    </div>
   </div>
 </MainLayout>

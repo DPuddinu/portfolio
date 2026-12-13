@@ -15,7 +15,32 @@
   --pad: clamp(1rem, 0.5rem + 1.3vw, 1.75rem);
   --shadow: 0 24px 64px #0003;
   --speed: 160ms;
-  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: linear(
+    0,
+    0.134,
+    0.3415,
+    0.519,
+    0.6535,
+    0.7516,
+    0.8223,
+    0.8729,
+    0.9091,
+    0.9351,
+    0.9536,
+    0.9668,
+    0.9763,
+    0.983,
+    0.9879,
+    0.9913,
+    0.9938,
+    0.9956,
+    0.9968,
+    0.9977,
+    0.9984,
+    0.9988,
+    1
+  );
 }
 :root:not(.dark) {
   color-scheme: light;
@@ -156,12 +181,17 @@ body {
 .hero,
 .archive {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--gap);
 }
 .hero {
-  padding-block: clamp(3rem, 1.2rem + 4.6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding-block: clamp(2.25rem, 0.85rem + 3.4vw, 4.5rem);
   align-items: center;
+}
+.archive {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  column-gap: clamp(2rem, 1rem + 4vw, 5.5rem);
+  row-gap: clamp(3rem, 2rem + 3vw, 4.5rem);
 }
 .role {
   display: flex;
@@ -175,10 +205,16 @@ body {
   height: 2px;
   background: currentColor;
 }
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
 .display {
   font: 700 clamp(4.5rem, 1.2rem + 7.6vw, 8.5rem)/0.94 var(--sans);
   letter-spacing: -0.08em;
-  margin: 1.5rem 0 2rem -0.05em;
+  margin: 0 0 1.5rem -0.05em;
 }
 .display span {
   display: inline-block;
@@ -186,6 +222,8 @@ body {
   height: 0.115em;
   margin-left: 0.055em;
   background: var(--signal);
+  transform-origin: 50% 50%;
+  vertical-align: 0.12em;
 }
 .intro {
   max-width: 44ch;
@@ -195,7 +233,7 @@ body {
   text-wrap: pretty;
 }
 .actions {
-  margin-top: 2rem;
+  margin-top: 1.75rem;
   justify-content: flex-start;
   gap: 1.5rem;
 }
@@ -265,13 +303,11 @@ body {
   stroke-linejoin: round;
 }
 .drawing {
-  animation: reveal 340ms var(--ease);
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
 }
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+.drawing.active {
+  opacity: 1;
 }
 .choices {
   display: flex;
@@ -297,6 +333,9 @@ body {
 }
 .details {
   padding: var(--pad);
+}
+.details:not([hidden]) {
+  transition: opacity 220ms var(--ease);
 }
 .project {
   font: 700 clamp(1.625rem, 1.3rem + 0.8vw, 2rem)/1.12 var(--sans);
@@ -324,6 +363,16 @@ body {
   margin-top: 1rem;
   gap: 0.5rem;
 }
+.details .project-links {
+  margin-top: 0;
+  flex-shrink: 0;
+  gap: 1rem;
+}
+.project-external {
+  display: flex;
+  gap: 1rem;
+  min-inline-size: 10ch;
+}
 .read {
   color: var(--signal);
 }
@@ -331,19 +380,27 @@ body {
   color: var(--ink);
 }
 .archive {
-  padding-block: 3.5rem 5rem;
+  padding-block: 2.5rem 5rem;
+  border-top: 1px solid var(--line);
 }
 .section-title {
-  padding-bottom: 1rem;
-  min-height: 61px;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
+  min-height: 0;
+  align-items: baseline;
 }
 .heading {
-  font: 400 1.5rem/1.25 var(--sans);
+  font: 600 1.375rem/1.25 var(--sans);
   letter-spacing: -0.04em;
 }
 .entry {
-  padding-block: 1rem;
-  gap: 0.5rem;
+  padding-block: 0.85rem;
+  gap: 0.75rem 1rem;
+  border-block-end: 1px solid var(--line);
+}
+.writing .entry:last-child,
+.work .entry:last-child {
+  border-block-end: 0;
 }
 .entry a {
   font-size: 1.0625rem;
@@ -352,8 +409,10 @@ body {
   flex: 1;
   justify-content: space-between;
 }
-.entry .number {
-  margin-right: 0.75rem;
+.entry .date {
+  flex: none;
+  min-inline-size: 5.75rem;
+  margin-inline-end: 0.25rem;
 }
 .entry .icon,
 .entry p,
@@ -364,24 +423,34 @@ body {
   color: inherit;
 }
 .job a {
-  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 44px;
+}
+.job a span {
+  font-size: 1.0625rem;
+  letter-spacing: -0.025em;
 }
 .job p {
   font-size: 0.9375rem;
+  margin: 0;
+}
+.job .label {
+  flex: none;
+  align-self: center;
 }
 .foot {
   border-top: 1px solid var(--line);
   border-bottom: 0;
   padding-block: 1.75rem;
 }
-@media (max-width: 58rem) {
+@media (max-width: 64rem) {
   .hero,
   .archive {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .hero,
-  .archive {
-    gap: 3rem;
+    gap: 2.75rem;
   }
   .wrap {
     max-width: 40rem;
@@ -420,10 +489,10 @@ body {
     gap: 0.75rem;
   }
   .archive {
-    padding-block: 2.5rem;
+    padding-block: 2rem 3.5rem;
   }
-  .entry .number {
-    margin-right: 0;
+  .entry .date {
+    min-inline-size: 4.75rem;
   }
   .entry a {
     font-size: 1rem;
@@ -432,14 +501,98 @@ body {
     font-size: 0.6875rem;
     letter-spacing: 0;
   }
+  .display {
+    font-size: clamp(3.25rem, 0.4rem + 18vw, 5.5rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .display {
+    animation: name-settle 720ms var(--ease) both;
+  }
+  .hero .display span {
+    animation: punctum 700ms var(--ease-snap) 420ms both;
+  }
+  .hero .intro {
+    animation: soft-in 520ms var(--ease) 280ms both;
+  }
+  .hero .actions {
+    animation: soft-in 520ms var(--ease) 380ms both;
+  }
+  .hero .panel {
+    animation: panel-lock 700ms var(--ease-snap) 180ms both;
+  }
+  .stage .diagram {
+    animation: scan-in 720ms var(--ease) 260ms both;
+  }
+  @keyframes name-settle {
+    from {
+      opacity: 0.001;
+      filter: blur(10px);
+      translate: 0 0.35rem;
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      translate: 0 0;
+    }
+  }
+  @keyframes punctum {
+    from {
+      opacity: 0;
+      transform: scale(0);
+      box-shadow: 0 0 0 0 transparent;
+    }
+    70% {
+      box-shadow: 0 0 18px 2px color-mix(in oklab, var(--signal) 55%, transparent);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  @keyframes soft-in {
+    from {
+      opacity: 0.001;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes panel-lock {
+    from {
+      opacity: 0.001;
+      filter: blur(6px);
+      clip-path: inset(0 0 8% 0);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      clip-path: inset(0);
+    }
+  }
+  @keyframes scan-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.35;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-    transform: none !important;
+  :is(a, button) {
+    transition:
+      color var(--speed) var(--ease),
+      background-color var(--speed) var(--ease);
+  }
+  :is(a, button):active {
+    transform: none;
+  }
+  .drawing {
+    transition: none;
   }
 }
 .inner {

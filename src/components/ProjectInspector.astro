@@ -46,7 +46,7 @@ const number = (value: number) => String(value).padStart(2, '0');
     <svg class="diagram" viewBox="0 0 520 280">
       <path opacity=".65" d="M17 24h14m-7-7v14m465-7h14m-7-7v14M17 256h14m-7-7v14m465-7h14m-7-7v14" />
       {projects.map((_, i) => (
-        <use class="drawing" href={`#art${i}`} display={i ? 'none' : 'inline'} />
+        <use class:list={['drawing', { active: i === 0 }]} href={`#art${i}`} />
       ))}
     </svg>
   </figure>
@@ -58,7 +58,7 @@ const number = (value: number) => String(value).padStart(2, '0');
     ))}
   </div>
   <div aria-live="polite" aria-atomic="true">
-    {projects.map(({ title, description, slug, stack }, i) => (
+    {projects.map(({ title, description, slug, stack, github, url }, i) => (
       <div class="details" hidden={i !== 0}>
         <h3 class="project">{title}</h3>
         <p class="description">{description}</p>
@@ -68,12 +68,31 @@ const number = (value: number) => String(value).padStart(2, '0');
               <span class="tag">{tag}</span>
             ))}
           </div>
-          <a class="control read" href={`/blog/${slug}`} aria-label={`Read article: ${title}`}>
-            Read article{' '}
-            <svg class="icon" aria-hidden="true">
-              <use href="#next" />
-            </svg>
-          </a>
+          <div class="row project-links">
+            <div class="project-external">
+              {url && (
+                <a class="control read" href={url} rel="noreferrer" target="_blank" aria-label={`Visit site: ${title}`}>
+                  Visit site
+                </a>
+              )}
+              {github && (
+                <a
+                  class="control read"
+                  href={github}
+                  rel="noreferrer"
+                  target="_blank"
+                  aria-label={`GitHub repository: ${title}`}>
+                  GitHub
+                </a>
+              )}
+            </div>
+            <a class="control read" href={`/blog/${slug}`} aria-label={`Read article: ${title}`}>
+              Read article{' '}
+              <svg class="icon" aria-hidden="true">
+                <use href="#next" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     ))}
@@ -95,7 +114,7 @@ const number = (value: number) => String(value).padStart(2, '0');
         picks.forEach((pick, i) => {
           pick.setAttribute('aria-pressed', String(i === current));
           panels[i].hidden = i !== current;
-          art[i].setAttribute('display', i === current ? 'inline' : 'none');
+          art[i].classList.toggle('active', i === current);
         });
       }
       prev.onclick = () => show(current - 1);

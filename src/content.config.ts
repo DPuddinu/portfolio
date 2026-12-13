@@ -8,7 +8,9 @@ const schema = z.object({
   description: z.string(),
   publishDate: z.coerce.date(),
   tags: z.array(z.string()),
-  image: z.string().optional()
+  image: z.string().optional(),
+  github: z.string().url().optional(),
+  url: z.string().url().optional()
 });
 
 const blog = defineCollection({
@@ -24,3 +26,4 @@ const til = defineCollection({
 });
 
 export const collections = { blog, til };
+

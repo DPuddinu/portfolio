@@ -4,6 +4,7 @@ slug: puddu-desk
 description: Picking the photos I want to keep before uploading an album.
 publishDate: 2026-12-13T10:35:00Z
 tags: [Photography, Rust, GPUI]
+github: https://github.com/DPuddinu/puddu-pic
 ---
 
 # PudduPic Desk

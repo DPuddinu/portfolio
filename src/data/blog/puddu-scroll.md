@@ -4,6 +4,7 @@ slug: puddu-scroll
 description: How I split a photo across two slides of an Instagram carousel.
 publishDate: 2026-12-13T10:40:00Z
 tags: [Photography, Rust, egui]
+github: https://github.com/DPuddinu/pudduscroll
 ---
 
 # PudduScroll

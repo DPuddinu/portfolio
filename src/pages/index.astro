@@ -3,14 +3,23 @@ import ProjectInspector from '@components/ProjectInspector.astro';
 import ProjectArt from '@components/ProjectArt.astro';
 import { getCollection } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
-import { formatDate } from '@/utils/formatDate';
 import { calculateExperienceYears } from '@utils/getAgeAndExperience';
 
+const featuredProjects = new Set([
+  'puddu-scroll',
+  'puddu-desk',
+  'puddu-pic',
+  'dario-puddinu-photographer',
+  'rifugio-domo-mea'
+]);
 const allBlogPosts = await getCollection('blog');
 const lastBlogPosts = allBlogPosts
+  .filter((post) => !featuredProjects.has(post.data.slug))
   .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
   .slice(0, 5);
 const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
+const shortDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
 ---
 
 <MainLayout
@@ -18,11 +27,11 @@ const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
   description={`Frontend developer in Sassari with over ${experienceYears} years of experience. Explore my projects, writing and work history.`}>
   <ProjectArt />
   <section class="hero">
-    <div>
+    <div class="identity">
       <h1 class="display tracking-tight!">
         Dario
         <br />
-        Puddinu<span></span>
+        Puddinu
       </h1>
       <p class="intro">
         Hello, I'm Dario, a frontend developer with over {experienceYears} years of experience based in Sassari. I love
@@ -45,7 +54,7 @@ const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
     <ProjectInspector />
   </section>
   <div class="archive">
-    <section>
+    <section class="writing">
       <div class="section-title">
         <h2 class="heading">Latest writing</h2>
         <a class="control read" href="/blog">
@@ -56,10 +65,10 @@ const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
         </a>
       </div>
       <div id="posts">
-        {lastBlogPosts.map(({ data }, i) => (
+        {lastBlogPosts.map(({ data }) => (
           <div class="entry">
-            <span class="label number">{String(i + 1).padStart(2, '0')}</span>
-            <a href={'/blog/' + data.slug} title={formatDate(data.publishDate)}>
+            <span class="label date">{shortDate(data.publishDate)}</span>
+            <a href={'/blog/' + data.slug} title={data.title}>
               {data.title}
               <svg class="icon" aria-hidden="true">
                 <use href="#arrow" />
@@ -69,30 +78,30 @@ const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
         ))}
       </div>
     </section>
-    <section>
+    <section class="work">
       <div class="section-title">
         <h2 class="heading">Work experience</h2>
         <span class="label">2019 — Now</span>
       </div>
       <div class="entry job">
-        <div>
-          <a href="https://bizaway.com">BizAway</a>
+        <a href="https://bizaway.com">
+          <span>BizAway</span>
           <p>Frontend Developer</p>
-        </div>
+        </a>
         <span class="label signal">2025 — Now</span>
       </div>
       <div class="entry job">
-        <div>
-          <a href="https://abinsula.com">Abinsula</a>
+        <a href="https://abinsula.com">
+          <span>Abinsula</span>
           <p>Frontend Developer</p>
-        </div>
+        </a>
         <span class="label">2022 — 2025</span>
       </div>
       <div class="entry job">
-        <div>
-          <a href="https://www.energyteam.it/">Energy Team</a>
+        <a href="https://www.energyteam.it/">
+          <span>Energy Team</span>
           <p>Fullstack Developer</p>
-        </div>
+        </a>
         <span class="label">2019 — 2022</span>
       </div>
     </section>

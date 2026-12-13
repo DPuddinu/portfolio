@@ -4,6 +4,7 @@ slug: rifugio-domo-mea
 description: Moving the website of an animal refuge in Olmedo from WordPress to Astro.
 publishDate: 2026-12-13T10:00:00Z
 tags: [Astro, Tailwind, Sardinia]
+url: https://www.rifugiodomomea.it/
 ---
 
 # Rifugio Domo Mea

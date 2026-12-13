@@ -12,12 +12,34 @@ const { entry } = Astro.props;
 <div
   style={`view-transition-name: blog-${entry.id}`}
   class="group grid content-start gap-4 rounded-[14px] border border-[var(--line)] bg-surface transition-colors hover:border-primary p-[clamp(1rem,1rem_+_4*_(100vw_-_40rem)/224,2rem)] pb-[clamp(1.5rem,1.5rem_+_2*_(100vw_-_40rem)/224,2rem)]">
-  <div>
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h2 class="project break-words">
       <a href={`/blog/${entry.data.slug}`} class="transition-colors hover:text-primary">
         {entry.data.title}
       </a>
     </h2>
+    <div class="flex flex-wrap gap-3">
+      {entry.data.url && (
+        <a
+          href={entry.data.url}
+          rel="noreferrer"
+          target="_blank"
+          class="text-fluid-sm text-primary transition-colors hover:text-text"
+          aria-label={`Visit site: ${entry.data.title}`}>
+          Visit site
+        </a>
+      )}
+      {entry.data.github && (
+        <a
+          href={entry.data.github}
+          rel="noreferrer"
+          target="_blank"
+          class="text-fluid-sm text-primary transition-colors hover:text-text"
+          aria-label={`GitHub repository: ${entry.data.title}`}>
+          GitHub
+        </a>
+      )}
+    </div>
   </div>
   <div class="flex flex-col justify-center">
     <p class="text-fluid-base text-muted group-hover:text-text transition-colors break-words">

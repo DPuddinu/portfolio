@@ -5,6 +5,7 @@ description: How a weekend trip to Orgosolo turned into a custom booking platfor
 publishDate: 2026-04-22
 tags: ['Astro', 'Convex', 'React', 'Sardinia', 'B&B', 'life']
 image: '/src/assets/logo.svg'
+url: https://www.borgodeicentenari.com/
 ---
 
 # Borgo dei Centenari

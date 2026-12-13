@@ -4,6 +4,7 @@ slug: dario-puddinu-photographer
 description: Building a second portfolio, this time for my portraits and concert photos.
 publishDate: 2026-12-13T10:10:00Z
 tags: [Photography, Astro, React, Motion]
+url: https://dario-puddinu-photographer.vercel.app/
 ---
 
 # Dario Puddinu Photographer

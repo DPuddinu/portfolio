@@ -4,6 +4,7 @@ slug: puddu-pic
 description: How I share a whole photoshoot with the people in it.
 publishDate: 2026-12-13T10:30:00Z
 tags: [Photography, Next.js, React, Turso]
+github: https://github.com/DPuddinu/puddu-pic
 ---
 
 # PudduPic
