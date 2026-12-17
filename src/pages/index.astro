@@ -2,20 +2,33 @@
 import ProjectInspector from '@components/ProjectInspector.astro';
 import ProjectArt from '@components/ProjectArt.astro';
 import { getCollection } from 'astro:content';
+import { statSync } from 'node:fs';
 import MainLayout from '../layouts/MainLayout.astro';
 import { calculateExperienceYears } from '@utils/getAgeAndExperience';
 
-const featuredProjects = new Set([
-  'puddu-scroll',
-  'puddu-desk',
-  'puddu-pic',
-  'dario-puddinu-photographer',
-  'rifugio-domo-mea'
-]);
-const allBlogPosts = await getCollection('blog');
-const lastBlogPosts = allBlogPosts
-  .filter((post) => !featuredProjects.has(post.data.slug))
-  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+const editedAt = (filePath: string | undefined) => (filePath ? statSync(filePath).mtimeMs : 0);
+const blogPosts = await getCollection('blog');
+const tilPosts = await getCollection('til');
+const lastWritings = [
+  ...blogPosts
+    .filter((post) => !post.data.url && !post.data.github)
+    .map((post) => ({
+      title: post.data.title,
+      publishDate: post.data.publishDate,
+      href: `/blog/${post.data.slug}/`,
+      edited: editedAt(post.filePath)
+    })),
+  ...tilPosts.map((post) => ({
+    title: post.data.title,
+    publishDate: post.data.publishDate,
+    href: `/til/${post.data.slug}/`,
+    edited: editedAt(post.filePath)
+  }))
+]
+  .sort(
+    (a, b) =>
+      b.publishDate.getTime() - a.publishDate.getTime() || b.edited - a.edited || a.title.localeCompare(b.title)
+  )
   .slice(0, 5);
 const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
 const shortDate = (date: Date) =>
@@ -23,6 +36,7 @@ const shortDate = (date: Date) =>
 ---
 
 <MainLayout
+  expect="#project-inspector"
   title="Dario Puddinu — Senior Frontend Developer"
   description={`Frontend developer in Sassari with over ${experienceYears} years of experience. Explore my projects, writing and work history.`}>
   <ProjectArt />
@@ -57,7 +71,7 @@ const shortDate = (date: Date) =>
     <section class="writing">
       <div class="section-title">
         <h2 class="heading">Latest writing</h2>
-        <a class="control read" href="/blog/">
+        <a class="control read" href="/til/">
           All posts{' '}
           <svg class="icon">
             <use href="#arrow" />
@@ -65,11 +79,11 @@ const shortDate = (date: Date) =>
         </a>
       </div>
       <div id="posts">
-        {lastBlogPosts.map(({ data }) => (
+        {lastWritings.map(({ title, publishDate, href }) => (
           <div class="entry">
-            <span class="label date">{shortDate(data.publishDate)}</span>
-            <a href={'/blog/' + data.slug + '/'} title={data.title}>
-              {data.title}
+            <span class="label date">{shortDate(publishDate)}</span>
+            <a href={href} title={title}>
+              {title}
               <svg class="icon" aria-hidden="true">
                 <use href="#arrow" />
               </svg>

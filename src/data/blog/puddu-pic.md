@@ -1,7 +1,7 @@
 ---
 title: PudduPic
 slug: puddu-pic
-description: How I share a whole photoshoot with the people in it.
+description: Clients rate and tag each photo. I turn that feedback into a Lightroom selection.
 publishDate: 2026-12-13T10:30:00Z
 tags: [Photography, Next.js, React, Turso]
 github: https://github.com/DPuddinu/puddu-pic
@@ -9,11 +9,13 @@ github: https://github.com/DPuddinu/puddu-pic
 
 # PudduPic
 
-If you go to my [photography website](/blog/dario-puddinu-photographer) you'll see a selection of my photos. Now, if I took 50 good pictures of you and decided to put 2 on my website, I guess you'd like to see the other 48 as well 😅
+If you go to my [photography website](/blog/dario-puddinu-photographer) you'll see a selection. I can come back with 50 pictures I like and put 2 of them on the site.
 
-That's what I use PudduPic for.
+PudduPic is for the other 48. I share them with whoever I photographed.
 
-On my side I have an admin panel where I can create an album, upload the photos and manage them. On the other side there's a gallery you can open from a link, browse through the pictures and download the ones you like.
+On my side I have an admin panel where I can create an album, upload the photos and manage them. You get a link to a gallery. From there you can rate each photo from 1 to 5, give it a color tag, and download the pictures you want, one by one or the whole gallery as a zip.
+
+When you're done I filter the album and take that selection into Lightroom, which is where I start editing.
 
 ## Where do I put all these photos?
 

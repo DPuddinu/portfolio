@@ -1,0 +1,100 @@
+---
+import Tag from '@components/Tag.astro';
+import ProjectArt from '@components/ProjectArt.astro';
+import MainLayout from '@layouts/MainLayout.astro';
+import { formatDate } from '@/utils/formatDate';
+
+type Props = {
+  title: string;
+  description: string;
+  heading: string;
+  publishDate: Date;
+  slug: string;
+  image?: string;
+  tags?: string[];
+  tagBase?: string;
+  subject?: string;
+  url?: string;
+  github?: string;
+  artIndex?: number;
+};
+
+const {
+  title,
+  description,
+  heading,
+  publishDate,
+  slug,
+  image,
+  tags = [],
+  tagBase,
+  subject,
+  url,
+  github,
+  artIndex
+} = Astro.props;
+
+const isProject = artIndex !== undefined;
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  type="article"
+  image={image}
+  expect={isProject ? '#project-hero' : undefined}>
+  <article class="article">
+    <header class="article-head" id={isProject ? 'project-hero' : undefined}>
+      {isProject && <ProjectArt />}
+      <h1 class="article-title" style={isProject ? `view-transition-name: title-${slug}` : undefined}>
+        {heading}
+      </h1>
+      <div class="article-meta">
+        <time class="label" datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time>
+        {subject && <span class="label">{subject}</span>}
+        {tagBase && tags.length > 0 && (
+          <div class="tags">
+            {tags.map((tag) => (
+              <Tag>
+                <a href={`${tagBase}${tag}/`}>{tag}</a>
+              </Tag>
+            ))}
+          </div>
+        )}
+        {(url || github) && (
+          <div class="article-actions">
+            {url && (
+              <a class="article-action" href={url} rel="noreferrer" target="_blank">
+                Visit site
+              </a>
+            )}
+            {github && (
+              <a class="article-action" href={github} rel="noreferrer" target="_blank">
+                GitHub
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+      {isProject && artIndex !== undefined && (
+        <figure class="stage article-stage" aria-hidden="true">
+          <svg class="diagram" viewBox="0 0 520 280" style={`view-transition-name: art-${slug}`}>
+            <path opacity=".65" d="M17 24h14m-7-7v14m465-7h14m-7-7v14M17 256h14m-7-7v14m465-7h14m-7-7v14" />
+            <use class="drawing active" href={`#art${artIndex}`} />
+          </svg>
+        </figure>
+      )}
+    </header>
+    <div class="article-prose">
+      <slot />
+    </div>
+  </article>
+</MainLayout>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    for (const block of document.querySelectorAll('.article-prose pre')) {
+      if (!(block instanceof HTMLPreElement)) continue;
+      block.tabIndex = 0;
+    }
+  });
+</script>

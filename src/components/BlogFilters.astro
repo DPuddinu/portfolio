@@ -15,7 +15,7 @@ const { years } = Astro.props;
   <div
     id="year-filter"
     popover="auto"
-    class="year-filter-panel m-0 min-w-[8rem] bg-surface border border-muted/30 rounded p-0 shadow-sm">
+    class="year-filter-panel min-w-[8rem] bg-surface border border-muted/30 rounded p-0 shadow-sm">
     <a href="/blog/" class="block px-3 py-2 text-text hover:bg-muted/10">
       All
     </a>
@@ -33,6 +33,13 @@ const { years } = Astro.props;
   }
 
   .year-filter-panel {
+    position-anchor: --year-filter;
+    inset: auto;
+    margin: 0;
+    margin-block: 0.5rem;
+    top: anchor(bottom);
+    left: anchor(left);
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
     opacity: 0;
     transition-property: opacity, display, overlay;
     transition-duration: 0.15s;
@@ -40,45 +47,44 @@ const { years } = Astro.props;
     transition-behavior: allow-discrete;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .year-filter-panel {
-      transform: translateY(-0.25rem);
-      transition-property: opacity, transform, display, overlay;
-    }
-  }
-
-  .year-filter-panel:popover-open {
+  .year-filter-panel:is(:popover-open, .\:popover-open) {
+    display: block;
     opacity: 1;
+  }
 
-    @starting-style {
+  @starting-style {
+    .year-filter-panel:popover-open {
       opacity: 0;
+      translate: 0 -0.25rem;
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .year-filter-panel:popover-open {
-      transform: translateY(0);
+  @supports selector(:popover-open) {
+    @media (prefers-reduced-motion: no-preference) {
+      .year-filter-panel {
+        translate: 0 -0.25rem;
+        transition-property: opacity, translate, display, overlay;
+      }
 
-      @starting-style {
-        opacity: 0;
-        transform: translateY(-0.25rem);
+      .year-filter-panel:is(:popover-open, .\:popover-open) {
+        translate: 0 0;
+        transition-duration: 0.1s;
       }
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .year-filter-panel {
-      transition-duration: 0.05s;
-    }
-  }
-
-  @supports (position-area: block-end) {
-    .year-filter-panel {
-      inset: auto;
-      margin: 0.5rem 0 0;
-      position-anchor: --year-filter;
-      position-area: block-end span-inline-end;
-      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  @supports not selector(:popover-open) {
+    .year-filter-panel:not(.\:popover-open) {
+      display: none;
     }
   }
 </style>
+
+<script>
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+  if (!CSS.supports('anchor-name: --a')) {
+    import('@oddbird/css-anchor-positioning');
+  }
+</script>

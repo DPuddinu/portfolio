@@ -1,24 +1,23 @@
 ---
+import { projectCatalog } from '../data/projects';
 import { getEntry } from 'astro:content';
 
-const stacks = {
-  'puddu-scroll': ['Rust', 'egui', 'eframe'],
-  'puddu-desk': ['Rust', 'GPUI'],
-  'puddu-pic': ['Next.js', 'React', 'Turso', 'R2'],
-  'dario-puddinu-photographer': ['Astro', 'React', 'Motion'],
-  'rifugio-domo-mea': ['Astro', 'Tailwind', 'TypeScript']
-};
 const projects = await Promise.all(
-  Object.entries(stacks).map(async ([id, stack]) => {
-    const entry = await getEntry('blog', id);
-    if (!entry) throw new Error(`Missing project article: ${id}`);
-    return { ...entry.data, stack };
+  projectCatalog.map(async ({ slug, stack }) => {
+    const entry = await getEntry('blog', slug);
+    if (!entry) throw new Error(`Missing project article: ${slug}`);
+    return { ...entry.data, stack: [...stack] };
   })
 );
 const number = (value: number) => String(value).padStart(2, '0');
 ---
 
-<project-inspector class="panel block" role="region" aria-label="Project inspector">
+<project-inspector
+  id="project-inspector"
+  class="panel block"
+  role="region"
+  aria-label="Project inspector"
+  data-slugs={projects.map((project) => project.slug).join(',')}>
   <div class="bar">
     <h2 class="meta">
       <svg class="icon signal" aria-hidden="true">
@@ -43,7 +42,7 @@ const number = (value: number) => String(value).padStart(2, '0');
     </div>
   </div>
   <figure class="stage" aria-hidden="true">
-    <svg class="diagram" viewBox="0 0 520 280">
+    <svg class="diagram" viewBox="0 0 520 280" style={`view-transition-name: art-${projects[0].slug}`}>
       <path opacity=".65" d="M17 24h14m-7-7v14m465-7h14m-7-7v14M17 256h14m-7-7v14m465-7h14m-7-7v14" />
       {projects.map((_, i) => (
         <use class:list={['drawing', { active: i === 0 }]} href={`#art${i}`} />
@@ -60,7 +59,9 @@ const number = (value: number) => String(value).padStart(2, '0');
   <div aria-live="polite" aria-atomic="true">
     {projects.map(({ title, description, slug, stack, github, url }, i) => (
       <div class="details" hidden={i !== 0}>
-        <h3 class="project">{title}</h3>
+        <h3 class="project" data-slug={slug} style={i === 0 ? `view-transition-name: title-${slug}` : undefined}>
+          {title}
+        </h3>
         <p class="description">{description}</p>
         <div class="row">
           <div class="tags">
@@ -97,26 +98,77 @@ const number = (value: number) => String(value).padStart(2, '0');
       </div>
     ))}
   </div>
+  <script is:inline>
+    (() => {
+      const root = document.getElementById('project-inspector');
+      if (!root) return;
+      let slug = '';
+      try {
+        slug = sessionStorage.getItem('project-slug') || '';
+      } catch {
+        return;
+      }
+      const slugs = (root.dataset.slugs || '').split(',');
+      const index = slugs.indexOf(slug);
+      if (index <= 0) return;
+      const picks = root.querySelectorAll('.pick');
+      const panels = root.querySelectorAll('.details');
+      const art = root.querySelectorAll('.drawing');
+      const titles = root.querySelectorAll('.project');
+      const plate = root.querySelector('.diagram');
+      const count = root.querySelector('[data-current]');
+      if (plate instanceof SVGElement) plate.style.viewTransitionName = 'art-' + slug;
+      picks.forEach((pick, i) => {
+        const active = i === index;
+        pick.setAttribute('aria-pressed', String(active));
+        panels[i].hidden = !active;
+        art[i].classList.toggle('active', active);
+        if (titles[i] instanceof HTMLElement) titles[i].style.viewTransitionName = active ? 'title-' + slug : 'none';
+      });
+      if (count) count.textContent = String(index + 1).padStart(2, '0');
+    })();
+  </script>
 </project-inspector>
-
 <script>
   class ProjectInspector extends HTMLElement {
     connectedCallback() {
       const picks = [...this.querySelectorAll<HTMLButtonElement>('.pick')];
-      const panels = this.querySelectorAll<HTMLElement>('.details');
-      const art = this.querySelectorAll('.drawing');
-      const count = this.querySelector('[data-current]')!;
+      const panels = [...this.querySelectorAll<HTMLElement>('.details')];
+      const art = [...this.querySelectorAll<SVGUseElement>('.drawing')];
+      const titles = [...this.querySelectorAll<HTMLElement>('.project')];
+      const plate = this.querySelector<SVGSVGElement>('.diagram');
+      const count = this.querySelector('[data-current]');
+      const choices = this.querySelector<HTMLElement>('.choices');
       const [prev, next] = this.querySelectorAll<HTMLButtonElement>('.tools button');
-      let current = 0;
-      function show(index: number) {
-        current = (index + picks.length) % picks.length;
+      if (!count || !prev || !next || !plate || !choices || picks.length === 0) return;
+      let current = picks.findIndex((pick) => pick.getAttribute('aria-pressed') === 'true');
+      if (current < 0) current = 0;
+      const remember = () => {
+        const slug = titles[current]?.dataset.slug;
+        if (!slug) return;
+        try {
+          sessionStorage.setItem('project-slug', slug);
+        } catch {
+          return;
+        }
+      };
+      const show = (index: number) => {
+        const nextIndex = (index + picks.length) % picks.length;
+        if (nextIndex !== current) choices.dataset.travel = nextIndex > current ? 'end' : 'start';
+        current = nextIndex;
         count.textContent = picks[current].textContent;
+        const slug = titles[current]?.dataset.slug;
+        plate.style.viewTransitionName = slug ? `art-${slug}` : 'none';
         picks.forEach((pick, i) => {
-          pick.setAttribute('aria-pressed', String(i === current));
-          panels[i].hidden = i !== current;
-          art[i].classList.toggle('active', i === current);
+          const active = i === current;
+          pick.setAttribute('aria-pressed', String(active));
+          panels[i].hidden = !active;
+          art[i].classList.toggle('active', active);
+          titles[i].style.viewTransitionName = active && slug ? `title-${slug}` : 'none';
         });
-      }
+        remember();
+      };
+      remember();
       prev.onclick = () => show(current - 1);
       next.onclick = () => show(current + 1);
       picks.forEach((pick, i) => {

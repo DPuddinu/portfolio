@@ -1,5 +1,4 @@
 import { defineConfig, fontProviders } from 'astro/config';
-
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@tailwindcss/vite';
 import compress from 'astro-compress';

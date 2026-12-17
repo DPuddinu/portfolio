@@ -1,9 +1,33 @@
+---
+const terrain: string[] = [];
+for (let row = 0; row < 29; row++) {
+  const t = row / 29;
+  let path = 'M0 180';
+  for (let x = 0; x <= 360; x += 2) {
+    const peak = (center: number, width: number) => Math.exp(-(((x - center) / width) ** 2));
+    const height =
+      70 * peak(100 + 85 * t, 49) +
+      46 * peak(320 - 65 * t, 52) +
+      9 * Math.cos(x / 13 + t * 7) +
+      4 * Math.sin(x / 6 + t * 11) +
+      2 * Math.cos(x / 3);
+    const y = 111 + 69 * t - height * (1 - t);
+    path += `L${x} ${y.toFixed(1)}`;
+  }
+  terrain.push(`${path}V180Z`);
+}
+---
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
       <path d="M0 0V5" stroke="currentColor" stroke-width="2" />
     </pattern>
-    <g id="ridge"></g>
+    <g id="ridge">
+      {terrain.map((d) => (
+        <path d={d} fill="var(--canvas)" stroke-width=".9" />
+      ))}
+    </g>
     <g id="land">
       <path fill="var(--surface)" d="M0 0H360V180H0Z" />
       <circle cx="244" cy="65" r="40" fill="currentColor" />
@@ -90,24 +114,3 @@
     </symbol>
   </defs>
 </svg>
-<script>
-  const terrain = [];
-  for (let row = 0; row < 29; row++) {
-    const t = row / 29;
-    let path = 'M0 180';
-    for (let x = 0; x <= 360; x += 2) {
-      const peak = (center: number, width: number) => Math.exp(-(((x - center) / width) ** 2));
-      const height =
-        70 * peak(100 + 85 * t, 49) +
-        46 * peak(320 - 65 * t, 52) +
-        9 * Math.cos(x / 13 + t * 7) +
-        4 * Math.sin(x / 6 + t * 11) +
-        2 * Math.cos(x / 3);
-      const y = 111 + 69 * t - height * (1 - t);
-      path += `L${x} ${y.toFixed(1)}`;
-    }
-    terrain.push(`<path d="${path}V180Z" fill="var(--canvas)" stroke-width=".9"/>`);
-  }
-  const ridge = document.getElementById('ridge');
-  if (ridge) ridge.innerHTML = terrain.join('');
-</script>

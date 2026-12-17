@@ -29,7 +29,7 @@ const { posts } = Astro.props;
   description={`Articles about ${Astro.params.tag} written by Dario Puddinu`}
   type="article">
   <main class="w-fit">
-    <div class="pb-4 space-y-4">
+    <div class="pb-4 flex flex-col gap-4">
       <BackButton href="/blog/" label="← Back to blog" />
       <h1 class="text-fluid-4xl font-bold font-mono uppercase text-primary [view-transition-name:h1]">
         {Astro.params.tag}

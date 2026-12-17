@@ -9,12 +9,12 @@ export interface Props {
 const { entry } = Astro.props;
 ---
 
-<div
+<article
   style={`view-transition-name: blog-${entry.id}`}
-  class="group grid content-start gap-4 rounded-[14px] border border-[var(--line)] bg-surface transition-colors hover:border-primary p-[clamp(1rem,1rem_+_4*_(100vw_-_40rem)/224,2rem)] pb-[clamp(1.5rem,1.5rem_+_2*_(100vw_-_40rem)/224,2rem)]">
+  class="card group grid content-start gap-4 rounded-[14px] border border-[var(--line)] bg-surface transition-colors hover:border-primary p-[clamp(1rem,1rem_+_4*_(100vw_-_40rem)/224,2rem)] pb-[clamp(1.5rem,1.5rem_+_2*_(100vw_-_40rem)/224,2rem)]">
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h2 class="project break-words">
-      <a href={`/blog/${entry.data.slug}/`} class="transition-colors hover:text-primary">
+      <a href={`/blog/${entry.data.slug}/`} class="card-link transition-colors hover:text-primary">
         {entry.data.title}
       </a>
     </h2>
@@ -50,7 +50,7 @@ const { entry } = Astro.props;
     <div class="flex gap-2 flex-wrap">
       {entry.data.tags.map((tag: string) => (
         <Tag>
-          <a href={`/blog/tag/${tag}/`}>{tag}</a>
+          <a class="tag-link" href={`/blog/tag/${tag}/`}>{tag}</a>
         </Tag>
       ))}
     </div>
@@ -58,4 +58,40 @@ const { entry } = Astro.props;
       {formatDate(entry.data.publishDate)}
     </dd>
   </dl>
-</div>
+</article>
+
+<style>
+  .card:has(a.card-link) {
+    position: relative;
+  }
+
+  .card a.card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card a.card-link:active {
+    transform: none;
+  }
+
+  .card:has(a.card-link) :is(a:not(.card-link), button) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card a.card-link:focus-visible {
+    outline: none;
+  }
+
+  .card:has(a.card-link:focus-visible) {
+    outline: 2px solid var(--signal);
+    outline-offset: 4px;
+  }
+
+  .card a.tag-link::before {
+    content: '';
+    position: absolute;
+    inset: calc(-0.25rem - 1px) calc(-0.5rem - 1px);
+  }
+</style>

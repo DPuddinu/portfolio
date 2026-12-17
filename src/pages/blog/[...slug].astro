@@ -1,7 +1,6 @@
 ---
-import Prose from '@/components/Prose.astro';
-import { formatDate } from '@/utils/formatDate';
-import MainLayout from '@layouts/MainLayout.astro';
+import Article from '@/components/Article.astro';
+import { projectArtIndex } from '@/data/projects';
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -14,38 +13,23 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const artIndex = projectArtIndex(post.data.slug);
+const isProject = artIndex !== -1;
+const leadTitle = headings.find((heading) => heading.depth === 1)?.text ?? post.data.title;
 ---
 
-<MainLayout title={post.data.title} description={post.data.description} type="article" image={post.data.image}>
-  <div class="flex flex-col gap-8 font-afacad">
-    <Prose class="[&>h1]:text-primary">
-      <Content />
-    </Prose>
-    <div class="flex flex-wrap items-center gap-3">
-      <p class="text-fluid-base font-semibold p-1 px-2 rounded bg-surface border border-muted/20 w-fit text-text">
-        {formatDate(post.data.publishDate)}
-      </p>
-      {post.data.url && (
-        <a
-          href={post.data.url}
-          rel="noreferrer"
-          target="_blank"
-          class="text-fluid-base font-semibold text-primary transition-colors hover:text-text"
-          aria-label={`Visit site: ${post.data.title}`}>
-          Visit site
-        </a>
-      )}
-      {post.data.github && (
-        <a
-          href={post.data.github}
-          rel="noreferrer"
-          target="_blank"
-          class="text-fluid-base font-semibold text-primary transition-colors hover:text-text"
-          aria-label={`GitHub repository: ${post.data.title}`}>
-          GitHub
-        </a>
-      )}
-    </div>
-  </div>
-</MainLayout>
+<Article
+  title={post.data.title}
+  description={post.data.description}
+  heading={isProject ? post.data.title : leadTitle}
+  publishDate={post.data.publishDate}
+  image={post.data.image}
+  slug={post.data.slug}
+  tags={post.data.tags}
+  tagBase="/blog/tag/"
+  url={post.data.url}
+  github={post.data.github}
+  artIndex={isProject ? artIndex : undefined}>
+  <Content />
+</Article>

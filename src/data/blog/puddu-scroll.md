@@ -1,7 +1,7 @@
 ---
 title: PudduScroll
 slug: puddu-scroll
-description: How I split a photo across two slides of an Instagram carousel.
+description: A fast desktop app, inspired by SCRL, for photos that continue across a carousel.
 publishDate: 2026-12-13T10:40:00Z
 tags: [Photography, Rust, egui]
 github: https://github.com/DPuddinu/pudduscroll
@@ -17,8 +17,10 @@ There's a small problem with the second option. What happens if after cutting th
 
 ## Let the app cut it
 
-In PudduScroll I work on a single strip. I put a frame across two slides, drop the photo in it and move it around until I'm happy with the crop. The line between the slides is there so I can see where the cut will be. I can still move the picture as a whole.
+I built PudduScroll for that. It's a fast, lightweight desktop app, with SCRL as the reference. I work on a single strip. I put a frame across two slides, drop the photo in it and move it around until I'm happy with the crop. The line between the slides is there so I can see where the cut will be. I can still move the picture as a whole.
 
-Only when I export the carousel does the app generate a JPEG or PNG for each slide. I wrote the layout and export logic in Rust and used egui with eframe for the desktop app.
+Only when I export the carousel does the app cut the photo into one file per slide, at full resolution. I can save them as JPEG or PNG, or compress them if I need something smaller to post.
+
+I wrote the layout and export logic in Rust and used egui with eframe for the interface.
 
 I can also save the empty layout as a template. Next time I finish selecting the pictures in [Desk](/blog/puddu-desk), I can send the full album to [PudduPic](/blog/puddu-pic) and reuse that layout with a few of my favourites.

@@ -62,32 +62,42 @@ const engagements = [
   type="profile">
   <article class="about">
     <header class="about-lead">
-      <h1 id="about" class="about-title" tabindex="-1">About</h1>
-      <p class="intro">
-        Hello, I'm Dario, a frontend developer with {experienceYears} years of experience based in Sassari. I build web
-        apps with Angular, React and Next.js, mostly in TypeScript.
-      </p>
-      <div class="row actions">
-        <a class="control primary" href="/cv.pdf" download>
-          Download CV{' '}
-          <svg class="icon" aria-hidden="true">
-            <use href="#download" />
-          </svg>
-        </a>
-        <nav class="links" aria-label="Contact">
-          <a href="https://github.com/dpuddinu" rel="noreferrer" target="_blank">GitHub</a>
-          <a href="https://www.linkedin.com/in/dario-puddinu-2b1056160/" rel="noreferrer" target="_blank">LinkedIn</a>
-          <a href="mailto:dpuddinu.dev@gmail.com">Email</a>
-        </nav>
+      <div class="about-copy">
+        <h1 id="about" class="about-title" tabindex="-1">
+          About
+        </h1>
+        <p class="intro">
+          Hello, I'm Dario, a frontend developer with over {experienceYears} years of experience based in Sassari. I build web
+          apps with Angular, React, Astro, Next.js and mobile apps with ReactNative.
+        </p>
+        <div class="row actions">
+          <a class="control primary" href="/cv.pdf" download>
+            Download CV{' '}
+            <svg class="icon" aria-hidden="true">
+              <use href="#download" />
+            </svg>
+          </a>
+          <nav class="links" aria-label="Contact">
+            <a href="https://github.com/dpuddinu" rel="noreferrer" target="_blank">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/dario-puddinu-2b1056160/" rel="noreferrer" target="_blank">
+              LinkedIn
+            </a>
+            <a href="mailto:dpuddinu.dev@gmail.com">Email</a>
+          </nav>
+        </div>
       </div>
     </header>
 
     <section class="about-block" aria-labelledby="focus-heading">
-      <h2 id="focus-heading" class="heading">Focus</h2>
+      <h2 id="focus-heading" class="heading">
+        Focus
+      </h2>
       <div class="about-prose">
         <p>
-          Most of my day still lives in production frontend, where I care a lot about code quality and treat
-          performance and accessibility as part of shipping rather than a later pass.
+          Most of my day still lives in production frontend, where I care a lot about code quality and treat performance
+          and accessibility as part of shipping rather than a later pass.
         </p>
         <p>
           For about a year my approach to work has shifted a lot, from a setup where someone else thought through the
@@ -107,61 +117,61 @@ const engagements = [
 
     <section class="about-block" aria-labelledby="stack-heading">
       <div class="section-title">
-        <h2 id="stack-heading" class="heading">Stack</h2>
+        <h2 id="stack-heading" class="heading">
+          Stack
+        </h2>
         <span class="label">What I use</span>
       </div>
       <ul class="about-stack" role="list">
-        {
-          stack.map(({ label, items }) => (
-            <li class="about-stack-row">
-              <span class="label">{label}</span>
-              <ul class="tags" role="list">
-                {items.map((item) => (
-                  <li class="tag">{item}</li>
-                ))}
-              </ul>
-            </li>
-          ))
-        }
+        {stack.map(({ label, items }) => (
+          <li class="about-stack-row">
+            <span class="label">{label}</span>
+            <ul class="tags" role="list">
+              {items.map((item) => (
+                <li class="tag">{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
     </section>
 
     <section class="about-block" aria-labelledby="work-heading">
       <div class="section-title">
-        <h2 id="work-heading" class="heading">Work</h2>
+        <h2 id="work-heading" class="heading">
+          Work
+        </h2>
         <span class="label">2019 — Now</span>
       </div>
-      {
-        roles.map(({ company, href, title, dates, current }) => (
-          <div class="entry job">
-            <div>
-              <a href={href} rel="noreferrer" target="_blank">
-                {company}
-              </a>
-              <p>{title}</p>
-            </div>
-            <span class:list={['label', { signal: current }]}>{dates}</span>
+      {roles.map(({ company, href, title, dates, current }) => (
+        <div class="entry job">
+          <div>
+            <a href={href} rel="noreferrer" target="_blank">
+              {company}
+            </a>
+            <p>{title}</p>
           </div>
-        ))
-      }
+          <span class:list={['label', { signal: current }]}>{dates}</span>
+        </div>
+      ))}
       <p class="about-clients">
         Along the way I also worked with{' '}
-        {
-          engagements.map(({ name, href }, i) => (
-            <>
-              {i > 0 && (i === engagements.length - 1 ? ' and ' : ', ')}
-              <a href={href} rel="noreferrer" target="_blank">
-                {name}
-              </a>
-            </>
-          ))
-        }
+        {engagements.map(({ name, href }, i) => (
+          <>
+            {i > 0 && (i === engagements.length - 1 ? ' and ' : ', ')}
+            <a href={href} rel="noreferrer" target="_blank">
+              {name}
+            </a>
+          </>
+        ))}
         .
       </p>
     </section>
 
     <section class="about-block" aria-labelledby="practice-heading">
-      <h2 id="practice-heading" class="heading">How I work</h2>
+      <h2 id="practice-heading" class="heading">
+        How I work
+      </h2>
       <div class="about-prose">
         <p>
           I studied Electronic Engineering and Computer Science at the University of Pavia. I started with C and
@@ -172,9 +182,7 @@ const engagements = [
           I like clear communication and careful reviews, including when the diff came from an agent. If I ship it, I
           own it.
         </p>
-        <p class="about-aside">
-          Outside work I read, take photos (portraits lately), and hang out with my cat Pepe.
-        </p>
+        <p class="about-aside">Outside work I read, take photos (portraits lately), and hang out with my cat Pepe.</p>
       </div>
     </section>
 
@@ -194,13 +202,36 @@ const engagements = [
 
 <style>
   .about {
+    container-type: inline-size;
     display: grid;
     gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
     max-width: 48rem;
   }
   .about-lead {
     display: grid;
+    align-items: center;
     gap: 1.5rem;
+  }
+  .about-copy {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  .about-portrait {
+    order: -1;
+    width: 100%;
+    min-width: 0;
+  }
+  @container (min-width: 40rem) {
+    .about-lead {
+      grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+      gap: 2rem;
+    }
+    .about-portrait {
+      order: 0;
+      width: 100%;
+      justify-self: stretch;
+    }
   }
   .about-title {
     font: 700 clamp(2.75rem, 1.5rem + 4vw, 4.5rem) / 1.05 var(--sans);

@@ -12,10 +12,11 @@ type Props = {
   description?: string;
   image?: string;
   type?: string;
+  expect?: string;
 };
 const experienceYears = calculateExperienceYears(new Date('2019-07-01'));
 const defaultDescription = `Senior Frontend Developer with over ${experienceYears} years of experience, specializing in Angular, React, and NextJS`;
-const { title, description = defaultDescription, image = '/og-image.png', type = 'website' } = Astro.props;
+const { title, description = defaultDescription, image = '/og-image.png', type = 'website', expect } = Astro.props;
 
 export type Link = {
   href: string;
@@ -59,6 +60,7 @@ const canonicalURL = new URL(withTrailingSlash(Astro.url.pathname), siteUrl).toS
 <html lang="en" class="dark min-h-dvh scroll-bar">
   <head>
     <meta charset="utf-8" />
+    {expect && <link rel="expect" href={expect} blocking="render" />}
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" preload={isHome} />
     <Font cssVariable="--font-afacad-flux" />
@@ -143,6 +145,11 @@ const canonicalURL = new URL(withTrailingSlash(Astro.url.pathname), siteUrl).toS
   @media (prefers-reduced-motion: no-preference) {
     @view-transition {
       navigation: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
     }
   }
   .scroll-bar {

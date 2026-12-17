@@ -1,8 +1,6 @@
 ---
-import MainLayout from '@layouts/MainLayout.astro';
+import Article from '@/components/Article.astro';
 import { type CollectionEntry, getCollection, render } from 'astro:content';
-import Prose from '@/components/Prose.astro';
-import { formatDate } from '@/utils/formatDate';
 
 export async function getStaticPaths() {
   const posts = await getCollection('til');
@@ -14,16 +12,17 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'til'>;
 
 const post = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const leadTitle = headings.find((heading) => heading.depth === 1)?.text ?? post.data.title;
 ---
 
-<MainLayout title={post.data.title} description={post.data.description} type="article" image={post.data.image}>
-  <div class="flex flex-col gap-8 font-afacad">
-    <Prose class="[&>h1]:text-primary">
-      <Content />
-    </Prose>
-    <p class="text-fluid-base font-semibold p-1 px-2 rounded bg-surface border border-muted/20 w-fit text-text">
-      {formatDate(post.data.publishDate)}
-    </p>
-  </div>
-</MainLayout>
+<Article
+  title={post.data.title}
+  description={post.data.description}
+  heading={leadTitle}
+  publishDate={post.data.publishDate}
+  image={post.data.image}
+  slug={post.data.slug}
+  subject={post.data.subject}>
+  <Content />
+</Article>
